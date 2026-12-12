@@ -1,0 +1,49 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(**/.env*)",
+      "Read(**/.dev.vars)",
+      "Read(**/*credentials*)",
+      "Read(**/*.pem)",
+      "Read(**/*.key)",
+      "Read(**/*.p12)",
+      "Read(**/*.pfx)",
+      "Read(**/id_rsa*)",
+      "Read(**/id_ed25519*)",
+      "Read(~/.ssh/**)",
+      "Edit(~/Library/CloudStorage/OneDrive-*/**)",
+      "NotebookEdit(~/Library/CloudStorage/OneDrive-*/**)",
+      "mcp__d8e9f460-a1cc-4dab-81cf-e24f1169ba92__sharepoint_upload_file",
+      "mcp__d8e9f460-a1cc-4dab-81cf-e24f1169ba92__sharepoint_update_file",
+      "mcp__d8e9f460-a1cc-4dab-81cf-e24f1169ba92__sharepoint_move_item",
+      "mcp__d8e9f460-a1cc-4dab-81cf-e24f1169ba92__sharepoint_rename_item",
+      "mcp__d8e9f460-a1cc-4dab-81cf-e24f1169ba92__sharepoint_delete_item",
+      "mcp__d8e9f460-a1cc-4dab-81cf-e24f1169ba92__sharepoint_create_folder",
+      "mcp__d8e9f460-a1cc-4dab-81cf-e24f1169ba92__sharepoint_copy_item",
+      "mcp__claude_ai_Microsoft_365__sharepoint_upload_file",
+      "mcp__claude_ai_Microsoft_365__sharepoint_update_file",
+      "mcp__claude_ai_Microsoft_365__sharepoint_move_item",
+      "mcp__claude_ai_Microsoft_365__sharepoint_rename_item",
+      "mcp__claude_ai_Microsoft_365__sharepoint_delete_item",
+      "mcp__claude_ai_Microsoft_365__sharepoint_create_folder",
+      "mcp__claude_ai_Microsoft_365__sharepoint_copy_item"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PROJECT_DIR}/.claude/hooks/guard_bash.py\""
+          },
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PROJECT_DIR}/.claude/hooks/secret_scan.py\""
+          }
+        ]
+      }
+    ]
+  }
+}
