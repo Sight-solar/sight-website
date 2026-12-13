@@ -4,9 +4,10 @@
 Blocks (exit code 2, message on stderr so Claude can fix itself):
   1. git push to main/master (explicit, or a bare push while on main/master)
   2. force pushes (--force, -f, --force-with-lease, --mirror, +refspec)
-  3. gh pr merge (merging needs a person's yes) and the merge API endpoint
-  4. reading secret files from the shell (.env*, .dev.vars, *credentials*, keys)
-  5. writing into Gerar / Grupo Gera OneDrive folders (D-140: client systems are read-only)
+  3. reading secret files from the shell (.env*, .dev.vars, *credentials*, keys)
+  4. writing into Gerar / Grupo Gera OneDrive folders (D-140: client systems are read-only)
+Merging is NOT blocked here: `gh pr merge` and the merge API call are under permissions.ask in
+settings.json, so the app asks the person for a yes each time (org rule: merging needs one explicit yes).
 Anything else passes (exit 0). Stdlib only.
 """
 import json, os, re, shlex, subprocess, sys
@@ -122,11 +123,6 @@ def check_segment(seg, cwd, raw_cmd):
         sub, args, c2 = git_args(t)
         if sub == "push":
             check_push(args, c2 or cwd)
-    elif prog == "gh":
-        if len(t) >= 3 and t[1] == "pr" and t[2] == "merge":
-            block("merging a PR needs a person's yes (Vitor for Sight-product/Kumbu/Mengi, Lucas for the rest). Don't run `gh pr merge`; tell the user the PR is ready.")
-        if t[1:2] == ["api"] and re.search(r"pulls/\d+/merge|/merge\b", " ".join(t)) and re.search(r"-X\s*PUT|--method\s*PUT|-XPUT", " ".join(t)):
-            block("merging a PR through the API is not allowed. Leave the merge to a person.")
     if prog in READERS:
         for a in t[1:]:
             if not a.startswith("-") and SECRET_FILE.search(a) and not SECRET_OK.search(a):

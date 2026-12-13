@@ -27,6 +27,11 @@
       "mcp__claude_ai_Microsoft_365__sharepoint_delete_item",
       "mcp__claude_ai_Microsoft_365__sharepoint_create_folder",
       "mcp__claude_ai_Microsoft_365__sharepoint_copy_item"
+    ],
+    "ask": [
+      "Bash(gh pr merge:*)",
+      "Bash(gh pr merge *)",
+      "Bash(gh api *pulls/*/merge*)"
     ]
   },
   "hooks": {
