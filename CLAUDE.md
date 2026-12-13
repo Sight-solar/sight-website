@@ -1,5 +1,12 @@
 # sight-website – rules for Claude
 
+## Trailhead
+- **What exists:** one page, `index.html` (Portuguese, English at `?lang=en`), images in `img/`. How it is deployed: vault note `02 Product/Website and brand/SIGHT website (live).md`.
+- **Run / test:** `python3 -m http.server` in the repo, open both languages; no automated tests.
+- **Merge yes:** Lucas (Sharp owns the site, D-043: tell him about text changes). Default branch is `master`.
+- **Read first:** past mistakes are in `01 Company/Lessons/Lessons - sight-website.md` (Sight shared drive). Add one line there after a PR review or failed session.
+- **Guards are enforced, not advice:** `.claude/settings.json` + `.claude/hooks/` block pushes to main/master, force-pushes, `gh pr merge`, secrets in commits, secrets-file reads and writes to client systems (D-140). If one blocks you, change the command (branch + PR); never work around it. See `.claude/README.md`.
+
 Sight's public website: one page, plain HTML (`index.html`, images in `img/`), Portuguese by default with English at `?lang=en`. Owner: Sharp (D-043). Description, hosting and open flags: vault note `02 Product/Website and brand/SIGHT website (live).md`. Check there how the site is deployed before changing anything that goes live.
 
 ## What may be on the site
