@@ -849,9 +849,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
       <h2><span class="pt">Vamos olhar a sua usina juntos.</span><span class="en">Let's look at your plant together.</span></h2>
       <p class="muted" style="margin-top:16px;max-width:52ch"><span class="pt">Conte quais dados você já tem. Mostramos o que dá para cruzar e o que isso pode revelar.</span><span class="en">Tell us what data you already have. We'll show you what can be connected and what it could reveal.</span></p>
       <div class="mailrow">
-        <span class="mail" id="mail">rafael@sight.solar</span>
+        <span class="mail" id="mail">hello@sight.solar</span>
         <button class="btn btn-primary" type="button" id="copyMail"><span class="pt">Copiar e-mail</span><span class="en">Copy email</span></button>
-        <a class="btn btn-ghost" href="mailto:rafael@sight.solar"><span class="pt">Abrir e-mail</span><span class="en">Open email</span></a>
+        <a class="btn btn-ghost" href="mailto:hello@sight.solar"><span class="pt">Abrir e-mail</span><span class="en">Open email</span></a>
         <a class="btn btn-primary" href="https://calendly.com/bicudolucas80/sight-intro-call" target="_blank" rel="noopener"><span class="pt">Agendar uma conversa</span><span class="en">Book a call</span></a>
       </div>
     </div>
@@ -971,7 +971,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
 
   /* copy email */
   document.getElementById('copyMail').addEventListener('click',function(){
-    var btn=this,txt='rafael@sight.solar';
+    var btn=this,txt='hello@sight.solar';
     function done(){var o=btn.innerHTML;btn.innerHTML='<span class="pt">Copiado</span><span class="en">Copied</span>';setTimeout(function(){btn.innerHTML=o},1600)}
     function sel(){var r=document.createRange();r.selectNodeContents(document.getElementById('mail'));var s=getSelection();s.removeAllRanges();s.addRange(r)}
     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,sel)}else{sel()}
