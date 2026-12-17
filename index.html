@@ -1,5 +1,5 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>Sight — Dados conectados para a operação solar</title><link rel="icon" type="image/png" href="img/mark.png"><link rel="apple-touch-icon" href="img/mark.png"></head><body>
-<meta name="description" content="Sight: connected data for solar operations. Memory, Brain and interfaces for solar plants.">
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>Sight — Connected data for solar operations</title><link rel="icon" type="image/png" href="img/mark.png"><link rel="apple-touch-icon" href="img/mark.png"></head><body>
+<meta name="description" content="Sight: connected data for solar operations. Kumbu Memory, Mengi (the Brain), the Ona app and Sight in Claude.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Montserrat:wght@500&display=swap" rel="stylesheet">
@@ -173,6 +173,16 @@ section.block{padding-block:clamp(72px,10vw,120px);border-top:1px solid var(--li
 .readout{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:12px;font-family:var(--f-mono);font-size:12px;color:var(--fg-2)}
 .readout b{color:var(--fg);font-weight:500}
 @media (max-width:900px){.feature{grid-template-columns:minmax(0,1fr);gap:24px}.feature.flip .ftext{order:0}}
+/* real product screens */
+.shot{margin:0;border:1px solid var(--line-2);border-radius:14px;overflow:hidden;background:#0E1823;min-width:0}
+.shot img{width:100%;height:auto;display:block}
+.shot.tall{max-width:440px;justify-self:center}
+.shot figcaption{font-size:12px;color:var(--fg-3);padding:10px 14px;border-top:1px solid var(--line-2);font-family:var(--f-mono)}
+.syn{display:inline-block;font-family:var(--f-mono);font-size:11px;letter-spacing:.04em;color:#F3AF8A;border:1px solid rgba(243,175,138,.4);border-radius:999px;padding:2px 8px;margin-right:8px}
+/* film */
+.film{display:none}
+.film.on{display:block}
+.film iframe{width:100%;aspect-ratio:16/9;border:1px solid var(--line);border-radius:14px;background:#000}
 /* feature: map to module */
 .crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-family:var(--f-mono);font-size:12px;color:var(--fg-2);min-height:20px;margin-bottom:8px}
 .crumbs > *{transition:opacity .4s,color .4s}
@@ -293,13 +303,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
     <nav class="links" aria-label="Main">
       <a href="#platform"><span class="pt">Produto</span><span class="en">Product</span></a>
       <a href="#twin"><span class="pt">Gêmeo digital</span><span class="en">Digital twin</span></a>
+      <a href="#ona"><span class="pt">Ona e Claude</span><span class="en">Ona and Claude</span></a>
       <a href="#team" data-nav="team"><span class="pt">Equipe</span><span class="en">Team</span></a>
       <a href="#trajectory" data-nav="trajectory"><span class="pt">Trajetória</span><span class="en">Trajectory</span></a>
       <a href="#contact"><span class="pt">Contato</span><span class="en">Contact</span></a>
     </nav>
     <div class="lang" role="group" aria-label="Language">
-      <button type="button" id="lang-pt" data-set-lang="pt" aria-pressed="true">PT</button>
-      <button type="button" id="lang-en" data-set-lang="en" aria-pressed="false">EN</button>
+      <button type="button" id="lang-en" data-set-lang="en" aria-pressed="true">EN</button>
+      <button type="button" id="lang-pt" data-set-lang="pt" aria-pressed="false">PT</button>
     </div>
     <a class="btn btn-primary" href="#contact"><span class="pt">Fale com a gente</span><span class="en">Talk to us</span></a>
   </div>
@@ -313,7 +324,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
     <div class="hero-copy">
       <div class="kicker"><span class="pt">Dados conectados para a operação solar</span><span class="en">Connected data for solar operations</span></div>
       <h1><span class="pt">Uma usina. Todas as fontes. <em>A evidência por trás de cada alerta.</em></span><span class="en">One plant. Every source. <em>The evidence behind every alert.</em></span></h1>
-      <p class="lead"><span class="pt">A Sight reúne SCADA, inversores, histórico de O&amp;M, inspeções e dados financeiros em uma memória única da usina. O Brain cruza essas fontes e mostra o que está custando energia, com a prova.</span><span class="en">Sight brings SCADA, inverter data, O&amp;M history, inspections and financial data into one memory of the plant. The Brain cross-checks the sources and shows what is costing energy, with the proof.</span></p>
+      <p class="lead"><span class="pt">A Sight reúne SCADA, inversores, histórico de O&amp;M, inspeções e dados financeiros em uma memória única da usina. O Brain cruza essas fontes e mostra o que está custando energia, com a prova, no app Ona ou direto no Claude.</span><span class="en">Sight brings SCADA, inverter data, O&amp;M history, inspections and financial data into one memory of the plant. The Brain cross-checks the sources and shows what is costing energy, with the proof, in the Ona app or right inside Claude.</span></p>
       <div class="ctas">
         <a class="btn btn-primary" href="#contact"><span class="pt">Fale com a gente</span><span class="en">Talk to us</span></a>
         <a class="btn btn-ghost" href="#platform"><span class="pt">Veja o produto</span><span class="en">See the product</span></a>
@@ -469,14 +480,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
     <div class="sec-head">
       <div class="kicker"><span class="pt">O produto</span><span class="en">The product</span></div>
       <h2><span class="pt">Três camadas. Uma usina inteira.</span><span class="en">Three layers. One whole plant.</span></h2>
-      <p><span class="pt">A Memória guarda tudo, o Brain entende e as Interfaces colocam isso na mão de quem opera. Cada camada funciona com as ferramentas que você já tem.</span><span class="en">Memory keeps everything, the Brain makes sense of it, and the Interfaces put it in the hands of the people who run the plant. Each layer works with the tools you already have.</span></p>
+      <p><span class="pt">A Kumbu Memory guarda tudo, a Mengi (o Brain) entende, e a Ona e o Claude colocam isso na mão de quem opera. Cada camada funciona com as ferramentas que você já tem.</span><span class="en">Kumbu Memory keeps everything, Mengi (the Brain) makes sense of it, and Ona and Claude put it in the hands of the people who run the plant. Each layer works with the tools you already have.</span></p>
     </div>
     <div class="layers">
 
       <article class="layer" id="memory">
         <div>
           <div class="idx">01</div>
-          <h3><small><span class="pt">Memória</span><span class="en">Memory</span></small><span class="pt">Cada fonte, limpa e no lugar certo.</span><span class="en">Every source, clean and in the right place.</span></h3>
+          <h3><small>Kumbu Memory</small><span class="pt">Cada fonte, limpa e no lugar certo.</span><span class="en">Every source, clean and in the right place.</span></h3>
           <p><span class="pt">Recebe cada fonte do jeito que ela vem: APIs, planilhas, PDFs de inspeção, ordens de serviço. Limpa com regras escritas e guarda o histórico de cada componente, do inversor ao módulo.</span><span class="en">Takes in every source the way it comes: APIs, spreadsheets, inspection PDFs, work orders. Cleans it with written rules and keeps the history of every component, from inverter to module.</span></p>
           <ul>
             <li><span class="pt">Sem caixa-preta: cada correção segue uma regra que dá para ler</span><span class="en">No black box: every correction follows a rule you can read</span></li>
@@ -525,7 +536,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
       <article class="layer" id="brain">
         <div>
           <div class="idx">02</div>
-          <h3><small>Brain</small><span class="pt">Encontra o que custa energia, e mostra por quê.</span><span class="en">Finds what costs energy, and shows why.</span></h3>
+          <h3><small>Mengi · Brain</small><span class="pt">Encontra o que custa energia, e mostra por quê.</span><span class="en">Finds what costs energy, and shows why.</span></h3>
           <p><span class="pt">Liga dados relacionados entre fontes, encontra defeitos e a causa provável, e estima a energia em risco. Cada ocorrência vem com evidência, com o grau de confiança e os dados que faltaram. Quem decide é a sua equipe.</span><span class="en">Links related data across sources, finds defects and their likely cause, and estimates the energy at risk. Every issue comes with evidence, with its confidence and the data that was missing. Your team makes the call.</span></p>
           <ul>
             <li><span class="pt">Não alarma por nuvem: separa sombra prevista de falha real</span><span class="en">No alarms for clouds: it separates modeled shade from real faults</span></li>
@@ -560,24 +571,24 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
       <article class="layer" id="interfaces">
         <div>
           <div class="idx">03</div>
-          <h3><small>Interfaces</small><span class="pt">Onde a equipe trabalha.</span><span class="en">Where the team works.</span></h3>
-          <p><span class="pt">Um gêmeo digital da usina, uma linha do tempo de eventos e um chat que responde citando as fontes. Tudo ligado ao CMMS que você já usa: a Sight guarda o problema e a prova, a OS continua no seu sistema.</span><span class="en">A digital twin of the plant, a timeline of events, and a chat that answers with its sources. All linked to the CMMS you already use: Sight holds the issue and its proof, the work order stays in your system.</span></p>
+          <h3><small><span class="pt">Ona · Claude</span><span class="en">Ona · Claude</span></small><span class="pt">Onde a equipe trabalha.</span><span class="en">Where the team works.</span></h3>
+          <p><span class="pt">A Ona é o app: gêmeo digital, ocorrências, linha do tempo e chat que responde citando as fontes. E a Sight também funciona dentro do Claude, com um conector e habilidades de O&amp;M. Tudo ligado ao CMMS que você já usa: a Sight guarda o problema e a prova, a OS continua no seu sistema.</span><span class="en">Ona is the app: digital twin, issues, timeline, and a chat that answers with its sources. Sight also works inside Claude, through a connector and O&amp;M skills. All linked to the CMMS you already use: Sight holds the issue and its proof, the work order stays in your system.</span></p>
         </div>
         <div class="uis">
           <a class="ui" href="#twin" style="text-decoration:none">
             <div class="thumb"><img src="img/sat.jpg" alt="" style="width:100%;height:100%;object-fit:cover;opacity:.8"><svg viewBox="0 0 100 60" style="position:absolute;inset:0;width:100%;height:100%" preserveAspectRatio="xMidYMid slice"><rect x="44" y="24" width="2" height="14" fill="#FFA24D"/><circle cx="45" cy="31" r="5" fill="none" stroke="#FFA24D" stroke-width=".6"/></svg></div>
-            <div class="meta"><b><span class="pt">Gêmeo digital</span><span class="en">Digital twin</span></b><span class="status live">● <span class="pt">em piloto</span><span class="en">in pilot</span></span></div>
+            <div class="meta"><b><span class="pt">Gêmeo digital</span><span class="en">Digital twin</span></b><span class="status live">● <span class="pt">na Ona</span><span class="en">in Ona</span></span></div>
           </a>
           <div class="ui">
             <div class="thumb"><svg viewBox="0 0 100 60" style="width:100%;height:100%" preserveAspectRatio="none"><path d="M0 50 C20 48 25 14 50 12 C75 14 80 48 100 50" fill="none" stroke="#7FB2FF" stroke-width="1"/><g fill="#9AA7B8"><rect x="12" y="54" width="8" height="2"/><rect x="38" y="54" width="14" height="2" fill="#FFA24D"/><rect x="70" y="54" width="6" height="2"/></g></svg></div>
-            <div class="meta"><b><span class="pt">Linha do tempo</span><span class="en">Timeline</span></b><span class="status dev"><span class="pt">em desenvolvimento</span><span class="en">in development</span></span></div>
+            <div class="meta"><b><span class="pt">Linha do tempo</span><span class="en">Timeline</span></b><span class="status live">● <span class="pt">na Ona</span><span class="en">in Ona</span></span></div>
           </div>
           <div class="ui">
             <div class="thumb" style="display:grid;align-content:center;gap:6px;padding:12px">
               <span style="justify-self:end;background:#2A3A4E;border-radius:8px;padding:4px 8px;font-size:11px"><span class="pt">Por que o INV02 caiu?</span><span class="en">Why did INV02 drop?</span></span>
               <span style="justify-self:start;background:#182432;border:1px solid var(--line);border-radius:8px;padding:4px 8px;font-size:11px;color:var(--fg-2)"><span class="pt">Nuvem, 10:31–10:48. 3 fontes.</span><span class="en">Cloud, 10:31–10:48. 3 sources.</span></span>
             </div>
-            <div class="meta"><b><span class="pt">Chat</span><span class="en">Chat</span></b><span class="status dev"><span class="pt">em desenvolvimento</span><span class="en">in development</span></span></div>
+            <div class="meta"><b><span class="pt">Chat · Claude</span><span class="en">Chat · Claude</span></b><span class="status live">● <span class="pt">na Ona e no Claude</span><span class="en">in Ona and Claude</span></span></div>
           </div>
         </div>
       </article>
@@ -745,6 +756,46 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
   </div>
 </section>
 
+<!-- ona + claude: real renders, synthetic data (D-291) -->
+<section class="block" id="ona">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker"><span class="pt">O produto hoje</span><span class="en">The product today</span></div>
+      <h2><span class="pt">No app Ona ou dentro do Claude.</span><span class="en">In the Ona app, or right inside Claude.</span></h2>
+      <p><span class="pt">Telas reais, em usinas sintéticas: a Sight constrói e testa cada função em um portfólio sintético antes de usar dados de cliente.</span><span class="en">Real screens, on synthetic plants: Sight builds and tests every feature on a synthetic portfolio before it touches customer data.</span></p>
+    </div>
+    <div class="feature">
+      <div class="ftext">
+        <div class="kicker" style="margin-bottom:12px">Ona</div>
+        <h3><span class="pt">O que corrigir primeiro, e quanto custa esperar.</span><span class="en">What to fix first, and what waiting costs.</span></h3>
+        <p><span class="pt">Cada ocorrência com a perda por dia, a evidência das fontes, a confiança e as opções de despacho, para a equipe decidir.</span><span class="en">Every issue with its loss per day, the evidence from each source, the confidence and the dispatch options, for the team to decide.</span></p>
+        <p class="fine"><span class="syn"><span class="pt">SINTÉTICO</span><span class="en">SYNTHETIC</span></span><span class="pt">Tela real da Ona, usina sintética SY2 (valores em R$).</span><span class="en">Real Ona screen, synthetic plant SY2 (amounts in R$).</span></p>
+      </div>
+      <figure class="shot"><img src="img/ona-issues.jpg" alt="Ona issues view on a synthetic plant" width="1800" height="1167" loading="lazy"></figure>
+    </div>
+    <div class="feature flip">
+      <div class="ftext">
+        <div class="kicker" style="margin-bottom:12px"><span class="pt">Sight no Claude</span><span class="en">Sight in Claude</span></div>
+        <h3><span class="pt">Pergunte sobre a usina na conversa.</span><span class="en">Ask about the plant in a conversation.</span></h3>
+        <p><span class="pt">Com o conector da Sight, o Claude consulta a memória da usina e responde com as fontes: o que está perdendo energia, por quê e o que fazer.</span><span class="en">With the Sight connector, Claude queries the plant's memory and answers with its sources: what is losing energy, why, and what to do.</span></p>
+        <p class="fine"><span class="syn"><span class="pt">SINTÉTICO</span><span class="en">SYNTHETIC</span></span><span class="pt">Conversa real no Claude com o conector da Sight, no portfólio sintético (valores em R$).</span><span class="en">Real Claude conversation with the Sight connector, on the synthetic portfolio (amounts in R$).</span></p>
+      </div>
+      <figure class="shot tall"><img src="img/sight-in-claude.jpg" alt="A Claude conversation using the Sight connector on synthetic data" width="820" height="930" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- FILM: shown only when a public video URL is set in FILM_SRC below -->
+<section id="film" class="block film">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker"><span class="pt">Filme</span><span class="en">Film</span></div>
+      <h2><span class="pt">Sight, do início ao fim.</span><span class="en">Sight, start to finish.</span></h2>
+    </div>
+    <iframe id="filmFrame" title="Sight" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  </div>
+</section>
+
 <!-- who -->
 <section class="block" id="who">
   <div class="wrap">
@@ -798,9 +849,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
       <h2><span class="pt">Vamos olhar a sua usina juntos.</span><span class="en">Let's look at your plant together.</span></h2>
       <p class="muted" style="margin-top:16px;max-width:52ch"><span class="pt">Conte quais dados você já tem. Mostramos o que dá para cruzar e o que isso pode revelar.</span><span class="en">Tell us what data you already have. We'll show you what can be connected and what it could reveal.</span></p>
       <div class="mailrow">
-        <span class="mail" id="mail">rafael@sight.solar</span>
+        <span class="mail" id="mail">hello@sight.solar</span>
         <button class="btn btn-primary" type="button" id="copyMail"><span class="pt">Copiar e-mail</span><span class="en">Copy email</span></button>
-        <a class="btn btn-ghost" href="mailto:rafael@sight.solar"><span class="pt">Abrir e-mail</span><span class="en">Open email</span></a>
+        <a class="btn btn-ghost" href="mailto:hello@sight.solar"><span class="pt">Abrir e-mail</span><span class="en">Open email</span></a>
+        <a class="btn btn-primary" href="https://calendly.com/bicudolucas80/sight-intro-call" target="_blank" rel="noopener"><span class="pt">Agendar uma conversa</span><span class="en">Book a call</span></a>
       </div>
     </div>
     <div class="muted mono" style="font-size:13px">São Paulo · Brasil</div>
@@ -844,7 +896,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
   <div class="wrap">
     <div class="sec-head">
       <div class="kicker"><span class="pt">Trajetória</span><span class="en">Trajectory</span></div>
-      <h2><span class="pt">De inspeção por drone a um Brain para a usina inteira.</span><span class="en">From drone inspection to a Brain for the whole plant.</span></h2>
+      <h2><span class="pt">De inspeção por drone a um Brain para a usina inteira, na Ona e no Claude.</span><span class="en">From drone inspection to a Brain for the whole plant, in Ona and in Claude.</span></h2>
       <p><span class="pt">Começamos olhando módulos do alto. Dentro da operação, vimos que o problema maior era outro: os dados certos já existiam, espalhados.</span><span class="en">We started by looking at modules from above. Inside the operation we found the bigger problem: the right data already existed, scattered.</span></p>
     </div>
     <ol class="tl">
@@ -855,7 +907,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
       <li><span class="when"><span class="pt">set 2026</span><span class="en">Sep 2026</span></span><span class="pin"></span><div class="body"><h3><span class="pt">Implantação em campo na Gerar</span><span class="en">Forward deployment at Gerar</span></h3><p><span class="pt">A equipe trabalhou dentro da operação de O&amp;M e viu de perto onde os dados se perdem.</span><span class="en">The team worked inside the O&amp;M operation and saw up close where the data gets lost.</span></p></div></li>
       <li><span class="when"><span class="pt">set 2026</span><span class="en">Sep 2026</span></span><span class="pin"></span><div class="body"><h3><span class="pt">Pivô para o Brain de dados</span><span class="en">Pivot to the data Brain</span></h3><p><span class="pt">A Sight deixa de analisar só imagens e passa a conectar todas as fontes da usina.</span><span class="en">Sight stops analyzing imagery alone and starts connecting every source in the plant.</span></p></div></li>
       <li><span class="when"><span class="pt">out 2026</span><span class="en">Oct 2026</span></span><span class="pin"></span><div class="body"><h3><span class="pt">Primeiro gêmeo digital de uma usina real</span><span class="en">First digital twin of a real plant</span></h3><p><span class="pt">349 componentes, 70 strings e 1.890 módulos, com histórico de 12 meses de O&amp;M.</span><span class="en">349 components, 70 strings and 1,890 modules, with 12 months of O&amp;M history.</span></p></div></li>
-      <li class="next"><span class="when"><span class="pt">próximo</span><span class="en">next</span></span><span class="pin"></span><div class="body"><h3><span class="pt">Dados ao vivo e o Brain em operação</span><span class="en">Live data and the Brain in operation</span></h3><p><span class="pt">Conectar inversores, SCADA e clima em tempo real, e levar a Sight a mais usinas.</span><span class="en">Connect inverters, SCADA and weather in real time, and bring Sight to more plants.</span></p></div></li>
+      <li><span class="when"><span class="pt">nov 2026</span><span class="en">Nov 2026</span></span><span class="pin"></span><div class="body"><h3><span class="pt">Usinas sintéticas e a Ona</span><span class="en">Synthetic plants and Ona</span></h3><p><span class="pt">Um portfólio sintético completo para construir e testar Kumbu, Mengi e o app Ona sem tocar em dados de cliente.</span><span class="en">A full synthetic portfolio to build and test Kumbu, Mengi and the Ona app without touching customer data.</span></p></div></li>
+      <li><span class="when"><span class="pt">dez 2026</span><span class="en">Dec 2026</span></span><span class="pin"></span><div class="body"><h3><span class="pt">Sight no Claude</span><span class="en">Sight in Claude</span></h3><p><span class="pt">Conector e habilidades de O&amp;M: a equipe consulta a usina e prepara o trabalho direto no Claude.</span><span class="en">A connector and O&amp;M skills: the team queries the plant and prepares the work right inside Claude.</span></p></div></li>
+      <li class="next"><span class="when"><span class="pt">próximo</span><span class="en">next</span></span><span class="pin"></span><div class="body"><h3><span class="pt">Primeira versão em operação</span><span class="en">First release in operation</span></h3><p><span class="pt">Jan 2027: Sight com uma operadora de O&amp;M brasileira, em dados reais, e depois em mais usinas.</span><span class="en">Jan 2027: Sight with a Brazilian O&amp;M operator on real data, then on more plants.</span></p></div></li>
     </ol>
   </div>
 </section>
@@ -881,10 +935,18 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
     document.getElementById('lang-pt').setAttribute('aria-pressed',l==='pt');
     document.getElementById('lang-en').setAttribute('aria-pressed',l==='en');
     try{localStorage.setItem('sight-lang',l)}catch(e){}
+    if(typeof setFilm==='function')setFilm(l);
   }
   var saved=null; try{saved=localStorage.getItem('sight-lang')}catch(e){}
   var q=null; try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
-  setLang(q==='en'||q==='pt' ? q : (saved==='en'?'en':'pt'));
+  var nav=((navigator.languages&&navigator.languages[0])||navigator.language||'en').toLowerCase();
+  setLang(q==='en'||q==='pt' ? q : (saved==='en'||saved==='pt' ? saved : (nav.indexOf('pt')===0?'pt':'en')));
+  /* Main film (YouTube, unlisted), one per language: EN 7:22, PT 8:01. Empty ID = the Film section stays hidden. */
+  var FILM_IDS = {en:'QZFw1i_dMJA', pt:'sMxPa_E-PSI'};
+  function setFilm(l){if(!FILM_IDS)return;var id=FILM_IDS[l];var f=document.getElementById('filmFrame');if(!id||!f)return;
+    var src='https://www.youtube-nocookie.com/embed/'+id+'?rel=0';if(f.getAttribute('src')!==src)f.setAttribute('src',src);
+    document.getElementById('film').classList.add('on')}
+  setFilm(root.getAttribute('data-lang'));
   document.querySelectorAll('[data-set-lang]').forEach(function(b){b.addEventListener('click',function(){setLang(b.getAttribute('data-set-lang'))})});
 
   /* views */
@@ -909,7 +971,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
 
   /* copy email */
   document.getElementById('copyMail').addEventListener('click',function(){
-    var btn=this,txt='rafael@sight.solar';
+    var btn=this,txt='hello@sight.solar';
     function done(){var o=btn.innerHTML;btn.innerHTML='<span class="pt">Copiado</span><span class="en">Copied</span>';setTimeout(function(){btn.innerHTML=o},1600)}
     function sel(){var r=document.createRange();r.selectNodeContents(document.getElementById('mail'));var s=getSelection();s.removeAllRanges();s.addRange(r)}
     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,sel)}else{sel()}
