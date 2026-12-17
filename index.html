@@ -182,7 +182,7 @@ section.block{padding-block:clamp(72px,10vw,120px);border-top:1px solid var(--li
 /* film */
 .film{display:none}
 .film.on{display:block}
-.film video{width:100%;border-radius:14px;border:1px solid var(--line);background:#000}
+.film iframe{width:100%;aspect-ratio:16/9;border:1px solid var(--line);border-radius:14px;background:#000}
 /* feature: map to module */
 .crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-family:var(--f-mono);font-size:12px;color:var(--fg-2);min-height:20px;margin-bottom:8px}
 .crumbs > *{transition:opacity .4s,color .4s}
@@ -790,9 +790,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
   <div class="wrap">
     <div class="sec-head">
       <div class="kicker"><span class="pt">Filme</span><span class="en">Film</span></div>
-      <h2><span class="pt">A Sight em dois minutos.</span><span class="en">Sight in two minutes.</span></h2>
+      <h2><span class="pt">Sight, do início ao fim.</span><span class="en">Sight, start to finish.</span></h2>
     </div>
-    <video id="filmVideo" controls preload="none" playsinline></video>
+    <iframe id="filmFrame" title="Sight" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
   </div>
 </section>
 
@@ -934,14 +934,18 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
     document.getElementById('lang-pt').setAttribute('aria-pressed',l==='pt');
     document.getElementById('lang-en').setAttribute('aria-pressed',l==='en');
     try{localStorage.setItem('sight-lang',l)}catch(e){}
+    if(typeof setFilm==='function')setFilm(l);
   }
   var saved=null; try{saved=localStorage.getItem('sight-lang')}catch(e){}
   var q=null; try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
   var nav=((navigator.languages&&navigator.languages[0])||navigator.language||'en').toLowerCase();
   setLang(q==='en'||q==='pt' ? q : (saved==='en'||saved==='pt' ? saved : (nav.indexOf('pt')===0?'pt':'en')));
-  /* Public URL of the 2-minute film. Empty = the Film section stays hidden until the video is approved. */
-  var FILM_SRC = '';
-  if(FILM_SRC){var fv=document.getElementById('filmVideo');fv.src=FILM_SRC;document.getElementById('film').classList.add('on')}
+  /* Main film (YouTube, unlisted), one per language: EN 7:22, PT 8:01. Empty ID = the Film section stays hidden. */
+  var FILM_IDS = {en:'QZFw1i_dMJA', pt:'sMxPa_E-PSI'};
+  function setFilm(l){var id=FILM_IDS[l];var f=document.getElementById('filmFrame');if(!id||!f)return;
+    var src='https://www.youtube-nocookie.com/embed/'+id+'?rel=0';if(f.getAttribute('src')!==src)f.setAttribute('src',src);
+    document.getElementById('film').classList.add('on')}
+  setFilm(root.getAttribute('data-lang'));
   document.querySelectorAll('[data-set-lang]').forEach(function(b){b.addEventListener('click',function(){setLang(b.getAttribute('data-set-lang'))})});
 
   /* views */
