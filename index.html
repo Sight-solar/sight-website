@@ -121,121 +121,124 @@ section.block{padding-block:clamp(72px,10vw,120px);border-top:1px solid var(--li
 .sec-head h2{font-size:clamp(30px,3.6vw,44px);line-height:1.08}
 .sec-head p{color:var(--fg-2);font-size:17px;max-width:62ch}
 
-/* problem */
-.islands{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px}
-.island{position:relative;background:var(--surface);border:1px solid var(--line-2);border-radius:12px;padding:18px;display:grid;gap:8px;align-content:start}
-/* broken link between neighbouring cards: dashes from each side, gap in the middle */
-.island:not(:last-child)::after{content:"";position:absolute;top:50%;right:-29px;width:30px;height:1px;background-image:repeating-linear-gradient(90deg,var(--fg-3) 0 3px,transparent 3px 6px);-webkit-mask-image:linear-gradient(90deg,#000 0 33%,transparent 33% 67%,#000 67%);mask-image:linear-gradient(90deg,#000 0 33%,transparent 33% 67%,#000 67%)}
-.disconnect{margin-top:44px;font-family:var(--f-display);font-size:clamp(22px,2.4vw,30px);line-height:1.25;font-weight:500;letter-spacing:-.01em;color:var(--fg);text-wrap:balance;max-width:44ch}
-.disconnect em{font-style:normal;color:var(--peach)}
-.island h3{font-size:15px}
-.island p{font-size:14px;color:var(--fg-2)}
-.island .src{font-family:var(--f-mono);font-size:11px;color:var(--fg-3)}
-/* mid widths: 3 + 2 on a 6-track grid, no orphan; connectors hidden */
-@media (max-width:1060px){.islands{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}.island{grid-column:span 2}.island:nth-child(n+4){grid-column:span 3}.island::after{display:none}}
-/* phone: one column, connectors turn vertical */
-@media (max-width:600px){.islands{grid-template-columns:minmax(0,1fr);gap:28px}.island,.island:nth-child(n+4){grid-column:auto}
-  .island:not(:last-child)::after{display:block;top:auto;bottom:-29px;right:auto;left:28px;width:1px;height:30px;background-image:repeating-linear-gradient(180deg,var(--fg-3) 0 3px,transparent 3px 6px);-webkit-mask-image:linear-gradient(180deg,#000 0 33%,transparent 33% 67%,#000 67%);mask-image:linear-gradient(180deg,#000 0 33%,transparent 33% 67%,#000 67%)}
-  .disconnect{margin-top:36px}}
-
-/* platform */
-.layers{display:grid;gap:16px}
-.layer{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px;align-items:center;background:var(--surface);border:1px solid var(--line-2);border-radius:16px;padding:clamp(20px,3.5vw,40px)}
-.layer .idx{font-family:var(--f-mono);font-size:12px;color:var(--fg-3);margin-bottom:12px}
-.layer h3{font-size:clamp(26px,2.8vw,34px);margin-bottom:12px}
-.layer h3 small{display:block;font-size:14px;font-weight:500;color:var(--peach);letter-spacing:0;margin-bottom:6px}
-.layer p{color:#C9D1DC;max-width:52ch}
-.layer ul{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:8px;font-size:14px;color:var(--fg-2)}
-.layer li{display:flex;gap:10px}
-.layer li::before{content:"";flex:none;width:6px;height:6px;border-radius:3px;background:var(--peach);margin-top:8px}
-.viz{background:var(--ground);border:1px solid var(--line-2);border-radius:12px;padding:16px;min-width:0}
-.viz svg{width:100%;height:auto;display:block}
-@media (max-width:900px){.layer{grid-template-columns:minmax(0,1fr);gap:24px}}
-.status{display:inline-flex;align-items:center;gap:6px;font-family:var(--f-mono);font-size:11px;padding:2px 8px;border-radius:10px;border:1px solid var(--line)}
-.status.live{color:#9FE3C1;border-color:rgba(159,227,193,.35)}
-.status.dev{color:var(--fg-2)}
-.uis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.ui{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface-2);display:grid;grid-template-rows:auto 1fr}
-.ui .thumb{height:110px;position:relative;overflow:hidden;background:#0E1823}
-.ui .meta{padding:10px 12px;display:grid;gap:6px;align-content:start}
-.ui .meta b{font-size:14px;font-weight:600}
-@media (max-width:560px){.uis{grid-template-columns:minmax(0,1fr)}}
-
-/* twin features */
-.feature{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:center;padding-block:40px}
-.feature + .feature{border-top:1px solid var(--line-2)}
-.feature.flip .ftext{order:2}
-.feature h3{font-size:clamp(24px,2.6vw,32px);margin-bottom:12px}
-.feature p{color:#C9D1DC;max-width:50ch}
-.feature .fine{font-size:13px;color:var(--fg-3);margin-top:14px}
-.fviz{background:radial-gradient(120% 100% at 50% 0%,#14202D,#0B121A 70%);border:1px solid var(--line-2);border-radius:16px;padding:18px;min-width:0;position:relative;overflow:hidden}
-.fviz svg{width:100%;height:auto;display:block}
-.readout{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:12px;font-family:var(--f-mono);font-size:12px;color:var(--fg-2)}
-.readout b{color:var(--fg);font-weight:500}
-@media (max-width:900px){.feature{grid-template-columns:minmax(0,1fr);gap:24px}.feature.flip .ftext{order:0}}
 /* real product screens */
 .shot{margin:0;border:1px solid var(--line-2);border-radius:14px;overflow:hidden;background:#0E1823;min-width:0}
 .shot img{width:100%;height:auto;display:block}
-.shot.tall{max-width:440px;justify-self:center}
-.shot figcaption{font-size:12px;color:var(--fg-3);padding:10px 14px;border-top:1px solid var(--line-2);font-family:var(--f-mono)}
-.syn{display:inline-block;font-family:var(--f-mono);font-size:11px;letter-spacing:.04em;color:#F3AF8A;border:1px solid rgba(243,175,138,.4);border-radius:999px;padding:2px 8px;margin-right:8px}
+.syn{display:inline-block;font-family:var(--f-mono);font-size:11px;letter-spacing:.04em;color:#F3AF8A;border:1px solid rgba(243,175,138,.4);border-radius:999px;padding:2px 8px;background:rgba(11,18,26,.82)}
+.frame{position:relative;margin:0;border:1px solid var(--line-2);border-radius:14px;overflow:hidden;background:#0E1823;min-width:0}
+.frame img{width:100%;height:auto;display:block}
+.frame>.syn{position:absolute;bottom:10px;right:10px;z-index:2}
+.tcard>.syn{position:absolute;bottom:14px;right:12px;z-index:2}
+/* problem: sources */
+.srcgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.src{display:flex;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line-2);border-radius:12px;padding:14px}
+.src .ic{flex:none;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:rgba(127,178,255,.1);border:1px solid rgba(127,178,255,.25)}
+.src .ic svg,.kic svg{width:22px;height:22px;fill:none;stroke:var(--blue);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.src b{display:block;font-size:14px;font-weight:600}
+.src .s{display:block;font-size:12.5px;color:var(--fg-3);margin-top:2px}
+.srcmore{margin-top:18px;color:var(--fg-2);font-size:15px}
+@media (max-width:980px){.srcgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.srcgrid{grid-template-columns:minmax(0,1fr)}}
+/* product rows */
+.rows{display:grid;gap:0}
+.row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:center;padding-block:40px}
+.row+.row{border-top:1px solid var(--line-2)}
+.row.flip .rtext{order:2}
+.rtext h3{font-size:clamp(24px,2.6vw,32px);margin:8px 0 12px}
+.rtext h3 small{display:block;font-size:13px;font-weight:500;color:var(--peach);font-family:var(--f-mono);letter-spacing:.04em;margin-bottom:6px}
+.rtext p{color:#C9D1DC;max-width:48ch}
+.idx{font-size:12px;color:var(--fg-3);letter-spacing:.06em}
+.chips{list-style:none;padding:0;margin:16px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.chips li{font-family:var(--f-mono);font-size:12px;color:var(--fg-2);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+.rviz{min-width:0}
+.rtext .tabs{margin-top:18px}
+@media (max-width:900px){.row{grid-template-columns:minmax(0,1fr);gap:24px}.row.flip .rtext{order:0}}
+/* Kumbu */
+.kviz{background:radial-gradient(120% 100% at 50% 0%,#14202D,#0B121A 70%);border:1px solid var(--line-2);border-radius:16px;padding:18px}
+.kpath{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--fg-3);margin-bottom:12px}
+.kpath b{font-weight:500;color:var(--fg-2)}
+.kpath b.cur{color:#0B121A;background:var(--peach);padding:2px 10px;border-radius:999px}
+.klist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.klist li{display:grid;grid-template-columns:30px minmax(0,auto) minmax(0,auto) minmax(0,1fr);gap:4px 12px;align-items:center;background:rgba(255,255,255,.03);border:1px solid var(--line-2);border-radius:10px;padding:9px 12px;font-size:13px;position:relative}
+.klist li::before{content:"";position:absolute;left:25px;top:-9px;height:9px;width:1px;background:var(--line)}
+.klist li:first-child::before{display:none}
+.kic{display:grid;place-items:center}
+.kic svg{width:18px;height:18px}
+.ksrc{font-weight:600}
+.kid{color:var(--blue);font-size:12px}
+.kv2{color:var(--fg-3);font-size:12.5px;text-align:right}
+.klist li.brain{border-color:rgba(243,175,138,.4);background:rgba(243,175,138,.06)}
+.klist li.brain .kic svg{stroke:var(--peach)}.klist li.brain .kid{color:var(--peach)}
+@media (max-width:560px){.klist li{grid-template-columns:26px minmax(0,1fr) minmax(0,auto)}.kv2{grid-column:2/4;text-align:left}}
+/* Mengi */
+.mviz{background:radial-gradient(120% 100% at 50% 0%,#14202D,#0B121A 70%);border:1px solid var(--line-2);border-radius:16px;padding:18px;display:grid;gap:14px}
+.dots{display:grid;grid-template-columns:repeat(41,minmax(0,1fr));gap:3px}
+.dots i{aspect-ratio:1;border-radius:50%;background:var(--c);opacity:.38}
+.dots i.pr{opacity:1;box-shadow:0 0 6px var(--c)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--fg-2)}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.d-p{background:#7FB2FF}.d-j{background:#9FE3C1}.d-a{background:#F3AF8A}
+.find{border:1px solid rgba(243,175,138,.4);background:rgba(243,175,138,.06);border-radius:12px;padding:12px 14px;display:grid;gap:4px}
+.ft{font-weight:600;font-size:15px}
+.fm{font-size:12px;color:var(--fg-3)}
+.fm2{font-size:13px;color:var(--fg-2)}
+.pill{display:inline-block;font-family:var(--f-mono);font-size:11px;font-weight:600;color:#0B121A;background:#FF8A7A;border-radius:6px;padding:1px 7px;margin-right:6px}
+/* tabs, panes */
+.tabs{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
+.tabs button{font:inherit;font-size:14px;color:var(--fg-2);background:none;border:0;border-radius:999px;padding:7px 16px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--peach);color:#0B121A;font-weight:600}
+.tabs.big{margin-bottom:20px}
+.pane{display:none}.pane.on{display:block}
+.pcap{color:var(--fg-2);font-size:14px;margin-top:12px}
+/* Claude */
+.claude{background:#262624;border:1px solid #3a3936;border-radius:16px;overflow:hidden;color:#ECEBE6;font-family:var(--f-display),system-ui,sans-serif;font-size:14px}
+.c-top{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid #3a3936}
+.c-title{font-weight:500}
+.c-conn{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#B8B6AE;border:1px solid #4a4843;border-radius:999px;padding:3px 10px}
+.claude svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.c-body{padding:16px;display:grid;gap:14px}
+.c-user{justify-self:end;max-width:85%;background:#3a3936;border-radius:14px;padding:10px 14px}
+.c-tool{display:flex;align-items:center;gap:8px;font-size:12.5px;color:#B8B6AE;border:1px solid #3a3936;border-radius:10px;padding:8px 12px}
+.c-tool .chev{margin-left:auto}
+.c-ans{display:grid;gap:10px;line-height:1.55}
+.c-ans p{margin:0}.c-ans b{font-weight:600}
+.c-src{font-size:12px;color:#9a978f}
+.c-spark{width:20px!important;height:20px!important;stroke:#D97757!important;fill:#D97757!important}
+.c-input{display:flex;justify-content:space-between;align-items:center;margin:0 16px 16px;border:1px solid #4a4843;border-radius:14px;padding:10px 12px;color:#9a978f}
+.c-send{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:#D97757;color:#fff}
+/* stepper */
+.stepper{display:grid;gap:14px}
+.steps{display:flex;flex-wrap:wrap;gap:8px}
+.steps button{font:inherit;display:inline-flex;align-items:center;gap:8px;background:var(--surface);color:var(--fg-2);border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 8px;cursor:pointer;font-size:14px}
+.steps button b{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--line);font-size:12px;font-family:var(--f-mono)}
+.steps button[aria-selected="true"]{border-color:var(--peach);color:var(--fg)}
+.steps button[aria-selected="true"] b{background:var(--peach);color:#0B121A}
+.stage{aspect-ratio:1800/1190;background:#0E1823}
+.slayer{position:absolute;inset:0;opacity:0;transition:opacity .5s;pointer-events:none}
+.slayer.on{opacity:1}
+.slayer img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stage .slayer:not(:first-of-type) img{object-position:center}
+.scap{color:var(--fg-2);font-size:15px;margin:0;min-height:3em}
+.scap [hidden]{display:none}
+/* sky */
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.row.wide{grid-template-columns:minmax(0,1fr);gap:24px}
+.row.wide .rtext p{max-width:62ch}
+.claude{max-width:760px;margin-inline:auto}
+.tcard{position:relative;margin:0;border:1px solid var(--line-2);border-radius:14px;overflow:hidden;background:var(--surface);display:grid}
+.tri{align-items:start}
+.timg{position:relative;overflow:hidden;background:#0E1823;min-height:240px}
+.timg img{width:100%;height:auto;display:block}
+.timg.crop-plant{aspect-ratio:3/4;min-height:0}
+.timg.crop-plant img{position:absolute;inset:0;height:100%;object-fit:cover}
+.tcard figcaption{padding:12px 14px;display:grid;gap:2px;font-size:13.5px;color:var(--fg-2);border-top:1px solid var(--line-2)}
+.tcard figcaption b{color:var(--fg);font-size:14.5px}
+.fine{font-size:13px;color:var(--fg-3);margin-top:14px}
+@media (max-width:760px){.tri{grid-template-columns:minmax(0,1fr)}}
 /* film */
 .film{display:none}
 .film.on{display:block}
 .film iframe{width:100%;aspect-ratio:16/9;border:1px solid var(--line);border-radius:14px;background:#000}
-/* feature: map to module */
-.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-family:var(--f-mono);font-size:12px;color:var(--fg-2);min-height:20px;margin-bottom:8px}
-.crumbs > *{transition:opacity .4s,color .4s}
-.crumbs i{font-style:normal;color:var(--fg-3)}
-.crumbs .off{opacity:0}
-.crumbs .cur{color:var(--peach)}
-.dl .lv{opacity:0;transform:scale(.72);transition:opacity .7s ease,transform 1s cubic-bezier(.5,0,.2,1);pointer-events:none}
-.dl .lv.on{opacity:1;transform:none}
-.dl .lv.past{opacity:0;transform:scale(2.2)}
-.dl .lv.snap{transition:none}
-.dl-tbl{fill:rgba(28,44,64,.9);stroke:rgba(190,215,255,.3);stroke-width:.5}
-.dl-hi{fill:rgba(243,175,138,.16);stroke:rgba(243,175,138,.6)}
-.dl-mod{fill:#1C2C40;stroke:rgba(190,215,255,.3);stroke-width:.6}
-.dl-lbl{fill:rgba(255,255,255,.7);font:500 10px var(--f-mono)}
-.dl-cap{fill:var(--fg-2);font:500 11px var(--f-mono)}
-.dl-name{fill:var(--fg);font:600 15px var(--f-display)}
-.dl-row{fill:var(--fg);font:500 12px var(--f-display)}
-.dl-sub{fill:var(--fg-2);font:400 12px var(--f-display)}
-.dl-ring{animation:ring 2.4s ease-out infinite}
-@keyframes ring{0%,100%{stroke-opacity:1}50%{stroke-opacity:.35}}
-.dl-steps{display:flex;gap:6px;margin-top:10px}
-.dl-steps span{width:22px;height:3px;border-radius:2px;background:var(--line);transition:background .4s}
-.dl-steps span.on{background:var(--peach)}
-/* feature A */
-.fa-tbl{fill:#1C2C40;stroke:rgba(190,215,255,.35);stroke-width:.8;transition:fill .4s}
-.fa-tbl.sh{fill:#0B1119}
-.fa-mid{stroke:rgba(0,0,0,.6);stroke-width:1}
-.fa-flag{fill:rgba(255,160,70,.55);stroke:#FFB067;stroke-width:1.2;transition:opacity .3s}
-.fa-flag.wait{opacity:.35}
-/* feature B */
-.board{position:relative;aspect-ratio:480/300;width:100%;border-radius:10px;overflow:hidden;background:#0E1823}
-.board .bsvg{position:absolute;inset:0;width:100%;height:100%}
-.bcard{position:absolute;background:var(--glass);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.14);border-radius:8px;font-size:clamp(8px,1.15vw,11px);color:rgba(255,255,255,.78);line-height:1.35;padding:6px 8px;box-shadow:0 10px 26px rgba(0,0,0,.4)}
-.bcard b{color:#fff;font-weight:600}
-.bcard img{width:100%;border-radius:4px;margin:4px 0;aspect-ratio:16/9;object-fit:cover}
-.bcard.sticky{background:rgba(255,226,160,.16);border-color:rgba(255,226,160,.3)}
-.reply{animation:pop 9s ease-in-out infinite}
-@keyframes pop{0%,62%{opacity:1;transform:none}70%{opacity:0;transform:translateY(4px)}80%{opacity:0;transform:translateY(4px)}88%,100%{opacity:1;transform:none}}
-.drawlink{stroke-dasharray:240;animation:draw 9s ease-in-out infinite}
-@keyframes draw{0%,55%{stroke-dashoffset:0;opacity:1}62%{opacity:0;stroke-dashoffset:0}66%{opacity:0;stroke-dashoffset:240}68%{opacity:1;stroke-dashoffset:240}90%,100%{stroke-dashoffset:0;opacity:1}}
-.cursor{animation:cur 9s ease-in-out infinite}
-@keyframes cur{0%,55%{transform:translate(0,0)}68%{transform:translate(-168px,-58px)}90%,100%{transform:translate(0,0)}}
-/* feature C */
-.br{transition:opacity .3s}
-.sld .off .slf{stroke:rgba(255,255,255,.25);animation-play-state:paused}
-.sld .bk-open{display:none}
-.sld .off .bk-open{display:inline}
-.sld .off .bk-closed{display:none}
-.sld .trace{opacity:0;transition:opacity .4s}
-.sld.tripped .trace{opacity:1}
-.sld .tripmsg{opacity:0;transition:opacity .4s}
-.sld.tripped .tripmsg{opacity:1}
-
 /* who + partners */
 .who{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .who article{background:var(--surface);border:1px solid var(--line-2);border-radius:16px;padding:28px;display:grid;gap:12px;align-content:start}
@@ -302,8 +305,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
     <a class="brand" href="#top" aria-label="Sight"><img src="img/mark.png" alt=""><span>Sight</span></a>
     <nav class="links" aria-label="Main">
       <a href="#platform"><span class="pt">Produto</span><span class="en">Product</span></a>
-      <a href="#twin"><span class="pt">Gêmeo digital</span><span class="en">Digital twin</span></a>
-      <a href="#ona"><span class="pt">Ona e Claude</span><span class="en">Ona and Claude</span></a>
+      <a href="#twin"><span class="pt">Carteira</span><span class="en">Portfolio</span></a>
+      <a href="#ona"><span class="pt">Ona</span><span class="en">Ona</span></a>
       <a href="#team" data-nav="team"><span class="pt">Equipe</span><span class="en">Team</span></a>
       <a href="#trajectory" data-nav="trajectory"><span class="pt">Trajetória</span><span class="en">Trajectory</span></a>
       <a href="#contact"><span class="pt">Contato</span><span class="en">Contact</span></a>
@@ -455,22 +458,45 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
   </div>
 </section>
 
+<!-- sprite for source icons -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-scada" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M6 13l3-4 3 6 3-8 3 6"/></symbol>
+  <symbol id="i-weather" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></symbol>
+  <symbol id="i-cmms" viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 0 0-5 5L4 17l3 3 5.5-5.5a4 4 0 0 0 5-5L15 12l-3-.5-.5-3z"/></symbol>
+  <symbol id="i-insp" viewBox="0 0 24 24"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+  <symbol id="i-tests" viewBox="0 0 24 24"><path d="M4 4v16h16"/><path d="M7 9h6c3 0 4 2 4 5v4"/></symbol>
+  <symbol id="i-docs" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></symbol>
+  <symbol id="i-contract" viewBox="0 0 24 24"><path d="M7 3h10v18H7z"/><path d="M10 9l1.500 1.500L15 7M10 15h5"/></symbol>
+  <symbol id="i-money" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M14.500 9.500c-.5-1-1.500-1.500-2.500-1.500-1.500 0-2.500.8-2.500 2s1 1.700 2.500 2 2.500.8 2.500 2-1 2-2.500 2c-1 0-2-.5-2.500-1.500M12 6.500V8M12 16v1.500"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3L6 13h5l-1 8 8-11h-5z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.500h8M8 12.500h5"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.500" r="1.800"/><circle cx="17" cy="17.500" r="1.800"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.5-8A5.500 5.500 0 0 1 17 8.500 4.500 4.500 0 0 1 17.500 18z"/></symbol>
+</svg>
+
 <!-- problem -->
 <section class="block" id="problem">
   <div class="wrap">
     <div class="sec-head">
       <div class="kicker"><span class="pt">O problema</span><span class="en">The problem</span></div>
       <h2><span class="pt">A usina já tem os dados. Eles só não conversam entre si.</span><span class="en">The plant already has the data. The sources just don't talk to each other.</span></h2>
-      <p><span class="pt">Desempenho fica no portal do inversor, o que foi feito fica no CMMS, a condição dos módulos fica num PDF de inspeção, o custo fica numa planilha e o que o técnico viu fica no WhatsApp. E o mesmo equipamento tem um nome diferente em cada sistema. Defeitos aparecem tarde, a mesma falha é corrigida várias vezes e ninguém consegue provar qual perda importa mais.</span><span class="en">Performance sits in the inverter portal, what was done sits in the CMMS, module condition sits in an inspection PDF, cost sits in a spreadsheet and what the technician saw sits in WhatsApp. And the same piece of equipment has a different name in every system. Defects show up late, the same fault gets fixed again and again, and nobody can prove which loss matters most.</span></p>
+      <p><span class="pt">Doze tipos de dado, em doze lugares, cada um com seus próprios nomes para o mesmo equipamento.</span><span class="en">Twelve kinds of data, in twelve places, each with its own name for the same equipment.</span></p>
     </div>
-    <div class="islands">
-      <div class="island"><span class="src">SCADA · <span class="pt">inversores</span><span class="en">inverters</span></span><h3><span class="pt">Operação</span><span class="en">Operation</span></h3><p><span class="pt">Potência, alarmes e strings, a cada 5 minutos.</span><span class="en">Power, alarms and strings, every 5 minutes.</span></p></div>
-      <div class="island"><span class="src">CMMS · <span class="pt">relatórios</span><span class="en">reports</span></span><h3>O&amp;M</h3><p><span class="pt">Ordens de serviço, rotas preventivas e testes anuais.</span><span class="en">Work orders, preventive routes and annual tests.</span></p></div>
-      <div class="island"><span class="src">IR · RGB · EL</span><h3><span class="pt">Inspeções</span><span class="en">Inspections</span></h3><p><span class="pt">Imagens de drone e laudos de fornecedores diferentes.</span><span class="en">Drone imagery and reports from different providers.</span></p></div>
-      <div class="island"><span class="src"><span class="pt">Contratos · financeiro</span><span class="en">Contracts · finance</span></span><h3><span class="pt">Dinheiro</span><span class="en">Money</span></h3><p><span class="pt">Tarifa, garantias e quanto cada falha custa.</span><span class="en">Tariff, warranties and what each fault costs.</span></p></div>
-      <div class="island"><span class="src"><span class="pt">Campo · WhatsApp, notas</span><span class="en">Field · WhatsApp, notes</span></span><h3><span class="pt">Equipe</span><span class="en">Team</span></h3><p><span class="pt">O que o técnico viu e combinou com a equipe.</span><span class="en">What the technician saw and agreed with the team.</span></p></div>
+    <div class="srcgrid">
+      <div class="src"><span class="ic"><svg><use href="#i-scada"/></svg></span><div><b><span class="pt">Inversores e SCADA</span><span class="en">Inverters and SCADA</span></b><span class="s"><span class="pt">potência, alarmes, strings</span><span class="en">power, alarms, strings</span></span></div></div>
+      <div class="src"><span class="ic"><svg><use href="#i-weather"/></svg></span><div><b><span class="pt">Estação solarimétrica</span><span class="en">Weather station</span></b><span class="s"><span class="pt">irradiância, vento, temperatura</span><span class="en">irradiance, wind, temperature</span></span></div></div>
+      <div class="src"><span class="ic"><svg><use href="#i-cmms"/></svg></span><div><b><span class="pt">Ordens de serviço</span><span class="en">Work orders</span></b><span class="s"><span class="pt">CMMS, rotas, SS</span><span class="en">CMMS, routes, SS</span></span></div></div>
+      <div class="src"><span class="ic"><svg><use href="#i-insp"/></svg></span><div><b><span class="pt">Inspeções IR e RGB</span><span class="en">IR and RGB inspections</span></b><span class="s"><span class="pt">drone, termografia</span><span class="en">drone, thermography</span></span></div></div>
+      <div class="src"><span class="ic"><svg><use href="#i-tests"/></svg></span><div><b><span class="pt">Ensaios e curvas I-V</span><span class="en">Tests and I-V curves</span></b><span class="s"><span class="pt">isolação, aterramento</span><span class="en">insulation, grounding</span></span></div></div>
+      <div class="src"><span class="ic"><svg><use href="#i-docs"/></svg></span><div><b><span class="pt">Manuais e projetos</span><span class="en">Manuals and drawings</span></b><span class="s"><span class="pt">datasheets, as-built</span><span class="en">datasheets, as-builts</span></span></div></div>
+      <div class="src"><span class="ic"><svg><use href="#i-contract"/></svg></span><div><b><span class="pt">Contratos e garantias</span><span class="en">Contracts and warranties</span></b><span class="s"><span class="pt">SLAs, acionamentos</span><span class="en">SLAs, claims</span></span></div></div>
+      <div class="src"><span class="ic"><svg><use href="#i-money"/></svg></span><div><b><span class="pt">Financeiro e ERP</span><span class="en">Finance and ERP</span></b><span class="s"><span class="pt">custos, receita</span><span class="en">costs, revenue</span></span></div></div>
+      <div class="src"><span class="ic"><svg><use href="#i-bolt"/></svg></span><div><b><span class="pt">Contas de energia e tarifas</span><span class="en">Energy bills and tariffs</span></b><span class="s"><span class="pt">créditos, mercado</span><span class="en">credits, market</span></span></div></div>
+      <div class="src"><span class="ic"><svg><use href="#i-chat"/></svg></span><div><b><span class="pt">WhatsApp e notas de campo</span><span class="en">WhatsApp and field notes</span></b><span class="s"><span class="pt">o que a equipe viu</span><span class="en">what the crew saw</span></span></div></div>
+      <div class="src"><span class="ic"><svg><use href="#i-truck"/></svg></span><div><b><span class="pt">Equipes e veículos</span><span class="en">Crews and vehicles</span></b><span class="s"><span class="pt">visitas, combustível</span><span class="en">visits, fuel</span></span></div></div>
+      <div class="src"><span class="ic"><svg><use href="#i-cloud"/></svg></span><div><b><span class="pt">Satélite e previsão</span><span class="en">Satellite and forecasts</span></b><span class="s"><span class="pt">nuvens, vegetação, chuva</span><span class="en">clouds, vegetation, rain</span></span></div></div>
     </div>
-    <p class="disconnect"><span class="pt">Cinco sistemas sobre a mesma usina, quase sempre <em>sem nenhuma ligação</em> entre eles.</span><span class="en">Five systems describing the same plant, almost <em>never connected</em> to each other.</span></p>
+    <p class="srcmore muted"><span class="pt">E mais, a cada usina que entra na Sight.</span><span class="en">And more with every plant that joins Sight.</span></p>
   </div>
 </section>
 
@@ -479,116 +505,89 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
   <div class="wrap">
     <div class="sec-head">
       <div class="kicker"><span class="pt">O produto</span><span class="en">The product</span></div>
-      <h2><span class="pt">Três camadas. Uma usina inteira.</span><span class="en">Three layers. One whole plant.</span></h2>
-      <p><span class="pt">A Kumbu Memory guarda tudo, a Mengi (o Brain) entende, e a Ona e o Claude colocam isso na mão de quem opera. Cada camada funciona com as ferramentas que você já tem.</span><span class="en">Kumbu Memory keeps everything, Mengi (the Brain) makes sense of it, and Ona and Claude put it in the hands of the people who run the plant. Each layer works with the tools you already have.</span></p>
+      <h2><span class="pt">Uma memória. Um cérebro. Um app.</span><span class="en">One memory. One brain. One app.</span></h2>
     </div>
-    <div class="layers">
+    <div class="rows">
 
-      <article class="layer" id="memory">
-        <div>
-          <div class="idx">01</div>
-          <h3><small>Kumbu Memory</small><span class="pt">Cada fonte, limpa e no lugar certo.</span><span class="en">Every source, clean and in the right place.</span></h3>
-          <p><span class="pt">Recebe cada fonte do jeito que ela vem: APIs, planilhas, PDFs de inspeção, ordens de serviço. Limpa com regras escritas e guarda o histórico de cada componente, do inversor ao módulo.</span><span class="en">Takes in every source the way it comes: APIs, spreadsheets, inspection PDFs, work orders. Cleans it with written rules and keeps the history of every component, from inverter to module.</span></p>
-          <ul>
-            <li><span class="pt">Sem caixa-preta: cada correção segue uma regra que dá para ler</span><span class="en">No black box: every correction follows a rule you can read</span></li>
-            <li><span class="pt">Funciona com o fornecedor de inspeção que você já usa</span><span class="en">Works with the inspection provider you already use</span></li>
-            <li><span class="pt">Um ID por componente, ligando SCADA, CMMS e imagens</span><span class="en">One ID per component, joining SCADA, CMMS and imagery</span></li>
-            <li><span class="pt">Sinaliza leituras impossíveis, travadas ou ausentes antes que entrem nos indicadores</span><span class="en">Flags impossible, frozen or missing readings before they reach any metric</span></li>
-          </ul>
+      <!-- Kumbu Memory -->
+      <article class="row" id="memory">
+        <div class="rtext">
+          <div class="idx mono">01 · Kumbu Memory</div>
+          <h3><small><span class="pt">A solução</span><span class="en">The solution</span></small><span class="pt">Todas as fontes, ligadas.</span><span class="en">Every source, joined.</span></h3>
+          <p><span class="pt">Um ID por componente. Cada registro ligado a ele, citando a página, a linha ou a célula de onde veio.</span><span class="en">One ID per component. Every record linked to it, citing the page, row or cell it came from.</span></p>
+          <ul class="chips"><li><span class="pt">Guarda, nunca interpreta</span><span class="en">Stores, never interprets</span></li><li><span class="pt">Fonte sempre citada</span><span class="en">Source always cited</span></li></ul>
         </div>
-        <div class="viz" aria-hidden="true">
-          <svg viewBox="0 0 520 300">
-            <g font-family="JetBrains Mono, monospace" font-size="11" fill="#C9D1DC">
-              <rect x="6" y="12" width="128" height="28" rx="14" fill="#182432" stroke="rgba(242,244,247,.14)"/><text x="22" y="30">FusionSolar</text>
-              <rect x="6" y="52" width="128" height="28" rx="14" fill="#182432" stroke="rgba(242,244,247,.14)"/><text x="22" y="70">SCADA</text>
-              <rect x="6" y="92" width="128" height="28" rx="14" fill="#182432" stroke="rgba(242,244,247,.14)"/><text x="22" y="110">CMMS</text>
-              <rect x="6" y="132" width="128" height="28" rx="14" fill="#182432" stroke="rgba(242,244,247,.14)"/><text x="22" y="150"><tspan class="pt">Laudo IR (PDF)</tspan><tspan class="en">IR report (PDF)</tspan></text>
-              <rect x="6" y="172" width="128" height="28" rx="14" fill="#182432" stroke="rgba(242,244,247,.14)"/><text x="22" y="190"><tspan class="pt">Testes de campo</tspan><tspan class="en">Field tests</tspan></text>
-              <rect x="6" y="212" width="128" height="28" rx="14" fill="#182432" stroke="rgba(242,244,247,.14)"/><text x="22" y="230"><tspan class="pt">Meteorologia</tspan><tspan class="en">Weather station</tspan></text>
-              <rect x="6" y="252" width="128" height="28" rx="14" fill="#182432" stroke="rgba(242,244,247,.14)"/><text x="22" y="270"><tspan class="pt">Financeiro</tspan><tspan class="en">Finance</tspan></text>
-            </g>
-            <g fill="none" stroke="rgba(243,175,138,.35)" stroke-width="1.2">
-              <path id="m1" d="M134 26 C220 26 220 150 300 150"/><path id="m2" d="M134 66 C220 66 220 150 300 150"/><path id="m3" d="M134 106 C220 106 220 150 300 150"/><path id="m4" d="M134 146 C220 146 220 150 300 150"/><path id="m5" d="M134 186 C220 186 220 150 300 150"/><path id="m6" d="M134 226 C220 226 220 150 300 150"/><path id="m7" d="M134 266 C220 266 220 150 300 150"/>
-            </g>
-            <g fill="#F3AF8A">
-              <circle r="3"><animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#m1"/></animateMotion></circle>
-              <circle r="3"><animateMotion dur="2.4s" begin="-.4s" repeatCount="indefinite"><mpath href="#m3"/></animateMotion></circle>
-              <circle r="3"><animateMotion dur="2.4s" begin="-.9s" repeatCount="indefinite"><mpath href="#m4"/></animateMotion></circle>
-              <circle r="3"><animateMotion dur="2.4s" begin="-1.3s" repeatCount="indefinite"><mpath href="#m6"/></animateMotion></circle>
-              <circle r="3"><animateMotion dur="2.4s" begin="-1.8s" repeatCount="indefinite"><mpath href="#m2"/></animateMotion></circle>
-            </g>
-            <rect x="300" y="40" width="214" height="224" rx="10" fill="#121C27" stroke="rgba(242,244,247,.16)"/>
-            <text x="316" y="66" font-family="Instrument Sans, sans-serif" font-size="14" font-weight="600" fill="#F2F4F7">INV3-ST12</text>
-            <text x="316" y="84" font-family="JetBrains Mono, monospace" font-size="10" fill="#6E7C8E"><tspan class="pt">string · 27 módulos · mesa R1C02</tspan><tspan class="en">string · 27 modules · table R1C02</tspan></text>
-            <g font-family="JetBrains Mono, monospace" font-size="10">
-              <line x1="316" y1="96" x2="498" y2="96" stroke="rgba(242,244,247,.08)"/>
-              <circle cx="320" cy="114" r="3" fill="#FFA24D"/><text x="330" y="117" fill="#C9D1DC"><tspan class="pt">fev · IR aéreo: ponto quente</tspan><tspan class="en">Feb · aerial IR: hot spot</tspan></text>
-              <circle cx="320" cy="140" r="3" fill="#9AA7B8"/><text x="330" y="143" fill="#C9D1DC"><tspan class="pt">mai · OS: conector trocado</tspan><tspan class="en">May · WO: connector replaced</tspan></text>
-              <circle cx="320" cy="166" r="3" fill="#9AA7B8"/><text x="330" y="169" fill="#C9D1DC"><tspan class="pt">ago · OS: limpeza da mesa</tspan><tspan class="en">Aug · WO: table cleaned</tspan></text>
-              <circle cx="320" cy="192" r="3" fill="#7FB2FF"/><text x="330" y="195" fill="#C9D1DC"><tspan class="pt">hoje · corrente −7,4%</tspan><tspan class="en">today · current −7.4%</tspan></text>
-              <circle cx="320" cy="218" r="3" fill="#6E7C8E"/><text x="330" y="221" fill="#6E7C8E"><tspan class="pt">curva IV: sem dado</tspan><tspan class="en">IV curve: no data</tspan></text>
-              <text x="316" y="250" fill="#F3AF8A"><tspan class="pt">7 fontes · 1 histórico</tspan><tspan class="en">7 sources · 1 history</tspan></text>
-            </g>
-          </svg>
-        </div>
-      </article>
-
-      <article class="layer" id="brain">
-        <div>
-          <div class="idx">02</div>
-          <h3><small>Mengi · Brain</small><span class="pt">Encontra o que custa energia, e mostra por quê.</span><span class="en">Finds what costs energy, and shows why.</span></h3>
-          <p><span class="pt">Liga dados relacionados entre fontes, encontra defeitos e a causa provável, e estima a energia em risco. Cada ocorrência vem com evidência, com o grau de confiança e os dados que faltaram. Quem decide é a sua equipe.</span><span class="en">Links related data across sources, finds defects and their likely cause, and estimates the energy at risk. Every issue comes with evidence, with its confidence and the data that was missing. Your team makes the call.</span></p>
-          <ul>
-            <li><span class="pt">Não alarma por nuvem: separa sombra prevista de falha real</span><span class="en">No alarms for clouds: it separates modeled shade from real faults</span></li>
-            <li><span class="pt">Prioriza por energia em risco, não por quantidade de alarmes</span><span class="en">Ranks by energy at risk, not by alarm count</span></li>
-            <li><span class="pt">Aprende com cada usina conectada</span><span class="en">Learns from every connected plant</span></li>
-            <li><span class="pt">Com o histórico de cada ativo, ajuda a antecipar falhas</span><span class="en">With each asset's history, it helps anticipate failures</span></li>
-          </ul>
-        </div>
-        <div class="viz" aria-hidden="true">
-          <svg viewBox="0 0 520 300">
-            <rect x="10" y="10" width="500" height="280" rx="12" fill="#121C27" stroke="rgba(242,244,247,.16)"/>
-            <text x="30" y="40" font-family="JetBrains Mono, monospace" font-size="11" fill="#FFA24D"><tspan class="pt">OCORRÊNCIA · INV3-ST12</tspan><tspan class="en">ISSUE · INV3-ST12</tspan></text>
-            <text x="30" y="66" font-family="Instrument Sans, sans-serif" font-size="16" font-weight="600" fill="#F2F4F7"><tspan class="pt">Provável falha na caixa de junção</tspan><tspan class="en">Likely junction box fault</tspan></text>
-            <text x="30" y="86" font-family="Instrument Sans, sans-serif" font-size="12" fill="#9AA7B8"><tspan class="pt">7,4% abaixo do esperado há 52 min, fora da sombra da nuvem</tspan><tspan class="en">7.4% below expected for 52 min, outside the cloud shade</tspan></text>
-            <text x="30" y="118" font-family="JetBrains Mono, monospace" font-size="10" fill="#6E7C8E"><tspan class="pt">CONFIANÇA</tspan><tspan class="en">CONFIDENCE</tspan></text>
-            <rect x="30" y="126" width="300" height="8" rx="4" fill="rgba(242,244,247,.08)"/>
-            <rect x="30" y="126" width="246" height="8" rx="4" fill="#7FB2FF"><animate attributeName="width" values="246;246;80;246" keyTimes="0;.6;.7;1" dur="8s" repeatCount="indefinite"/></rect>
-            <text x="340" y="134" font-family="JetBrains Mono, monospace" font-size="11" fill="#F2F4F7">0.82</text>
-            <text x="30" y="166" font-family="JetBrains Mono, monospace" font-size="10" fill="#6E7C8E"><tspan class="pt">EVIDÊNCIA</tspan><tspan class="en">EVIDENCE</tspan></text>
-            <g font-family="Instrument Sans, sans-serif" font-size="12" fill="#C9D1DC">
-              <text x="30" y="188">✓ <tspan class="pt">Corrente da string · FusionSolar, 5 min</tspan><tspan class="en">String current · FusionSolar, 5 min</tspan></text>
-              <text x="30" y="208">✓ <tspan class="pt">Ponto quente no IR aéreo de fevereiro</tspan><tspan class="en">Hot spot in the February aerial IR</tspan></text>
-              <text x="30" y="228">✓ <tspan class="pt">2 ordens de serviço na mesma string</tspan><tspan class="en">2 work orders on the same string</tspan></text>
-            </g>
-            <text x="30" y="258" font-family="JetBrains Mono, monospace" font-size="10" fill="#6E7C8E"><tspan class="pt">FALTOU</tspan><tspan class="en">MISSING</tspan></text>
-            <text x="30" y="276" font-family="Instrument Sans, sans-serif" font-size="12" fill="#9AA7B8"><tspan class="pt">Curva IV da string · confirmaria a causa</tspan><tspan class="en">String IV curve · would confirm the cause</tspan></text>
-            <text x="490" y="40" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="11" fill="#F2F4F7"><tspan class="pt">≈ 1,2 kW em risco</tspan><tspan class="en">≈ 1.2 kW at risk</tspan></text>
-          </svg>
-        </div>
-      </article>
-
-      <article class="layer" id="interfaces">
-        <div>
-          <div class="idx">03</div>
-          <h3><small><span class="pt">Ona · Claude</span><span class="en">Ona · Claude</span></small><span class="pt">Onde a equipe trabalha.</span><span class="en">Where the team works.</span></h3>
-          <p><span class="pt">A Ona é o app: gêmeo digital, ocorrências, linha do tempo e chat que responde citando as fontes. E a Sight também funciona dentro do Claude, com um conector e habilidades de O&amp;M. Tudo ligado ao CMMS que você já usa: a Sight guarda o problema e a prova, a OS continua no seu sistema.</span><span class="en">Ona is the app: digital twin, issues, timeline, and a chat that answers with its sources. Sight also works inside Claude, through a connector and O&amp;M skills. All linked to the CMMS you already use: Sight holds the issue and its proof, the work order stays in your system.</span></p>
-        </div>
-        <div class="uis">
-          <a class="ui" href="#twin" style="text-decoration:none">
-            <div class="thumb"><img src="img/sat.jpg" alt="" style="width:100%;height:100%;object-fit:cover;opacity:.8"><svg viewBox="0 0 100 60" style="position:absolute;inset:0;width:100%;height:100%" preserveAspectRatio="xMidYMid slice"><rect x="44" y="24" width="2" height="14" fill="#FFA24D"/><circle cx="45" cy="31" r="5" fill="none" stroke="#FFA24D" stroke-width=".6"/></svg></div>
-            <div class="meta"><b><span class="pt">Gêmeo digital</span><span class="en">Digital twin</span></b><span class="status live">● <span class="pt">na Ona</span><span class="en">in Ona</span></span></div>
-          </a>
-          <div class="ui">
-            <div class="thumb"><svg viewBox="0 0 100 60" style="width:100%;height:100%" preserveAspectRatio="none"><path d="M0 50 C20 48 25 14 50 12 C75 14 80 48 100 50" fill="none" stroke="#7FB2FF" stroke-width="1"/><g fill="#9AA7B8"><rect x="12" y="54" width="8" height="2"/><rect x="38" y="54" width="14" height="2" fill="#FFA24D"/><rect x="70" y="54" width="6" height="2"/></g></svg></div>
-            <div class="meta"><b><span class="pt">Linha do tempo</span><span class="en">Timeline</span></b><span class="status live">● <span class="pt">na Ona</span><span class="en">in Ona</span></span></div>
+        <div class="rviz">
+          <div class="kviz" role="img" aria-label="Inverter INV02 with five linked records from different sources">
+            <div class="kpath mono"><b>SY1</b><i>›</i><b class="cur">INV02</b></div>
+            <ul class="klist">
+              <li><span class="kic"><svg><use href="#i-scada"/></svg></span><span class="ksrc"><span class="pt">SCADA</span><span class="en">SCADA</span></span><span class="kid mono">23/11 08:48</span><span class="kv2"><span class="pt">alarme de arco CC (Huawei 2002)</span><span class="en">DC arc alarm (Huawei 2002)</span></span></li>
+              <li><span class="kic"><svg><use href="#i-contract"/></svg></span><span class="ksrc"><span class="pt">Contrato</span><span class="en">Contract</span></span><span class="kid mono">SLA · 4 h</span><span class="kv2"><span class="pt">emergência: resposta até 12:56</span><span class="en">emergency: response due 12:56</span></span></li>
+              <li><span class="kic"><svg><use href="#i-chat"/></svg></span><span class="ksrc">WhatsApp</span><span class="kid mono">23/11 09:09</span><span class="kv2"><span class="pt">alarme repassado pelo COG</span><span class="en">alarm relayed by the control room</span></span></li>
+              <li><span class="kic"><svg><use href="#i-weather"/></svg></span><span class="ksrc"><span class="pt">Estação</span><span class="en">Weather</span></span><span class="kid mono">POA 809 W/m²</span><span class="kv2"><span class="pt">sol disponível agora</span><span class="en">sun available now</span></span></li>
+              <li class="brain"><span class="kic"><svg><use href="#i-bolt"/></svg></span><span class="ksrc">Mengi</span><span class="kid mono">ISS-0077</span><span class="kv2"><span class="pt">ocorrência, guardada à parte</span><span class="en">issue, stored apart</span></span></li>
+            </ul>
           </div>
-          <div class="ui">
-            <div class="thumb" style="display:grid;align-content:center;gap:6px;padding:12px">
-              <span style="justify-self:end;background:#2A3A4E;border-radius:8px;padding:4px 8px;font-size:11px"><span class="pt">Por que o INV02 caiu?</span><span class="en">Why did INV02 drop?</span></span>
-              <span style="justify-self:start;background:#182432;border:1px solid var(--line);border-radius:8px;padding:4px 8px;font-size:11px;color:var(--fg-2)"><span class="pt">Nuvem, 10:31–10:48. 3 fontes.</span><span class="en">Cloud, 10:31–10:48. 3 sources.</span></span>
+        </div>
+      </article>
+
+      <!-- Mengi -->
+      <article class="row flip" id="brain">
+        <div class="rtext">
+          <div class="idx mono">02 · Mengi</div>
+          <h3><small><span class="pt">O Brain</span><span class="en">The Brain</span></small><span class="pt">Acha o que custa energia.</span><span class="en">Finds what costs energy.</span></h3>
+          <p><span class="pt">Detectores e verificações rodam sobre a Kumbu. O resultado é uma ocorrência, com a prova e o valor em R$ em risco.</span><span class="en">Detectors and checks run over Kumbu. The result is an issue, with the proof and the R$ at risk.</span></p>
+          <ul class="chips"><li><span class="pt">Mapeados: 621</span><span class="en">Mapped: 621</span></li><li><span class="pt">Prototipados: 52</span><span class="en">Prototyped: 52</span></li></ul>
+        </div>
+        <div class="rviz">
+          <div class="mviz">
+            <div class="dots" id="dots" aria-hidden="true"></div>
+            <div class="legend mono"><span><i class="d-p"></i><span class="pt">398 programas</span><span class="en">398 programs</span></span><span><i class="d-j"></i><span class="pt">85 modelos de decisão</span><span class="en">85 decision models</span></span><span><i class="d-a"></i><span class="pt">138 agentes</span><span class="en">138 agents</span></span></div>
+            <div class="find">
+              <div class="ft"><span class="pill">S1</span> <span class="pt">Arco CC no INV02: inversor parado</span><span class="en">DC arc at INV02: inverter stopped</span></div>
+              <div class="fm mono"><span class="pt">Achado pelo Mengi · ISS-0077</span><span class="en">Found by Mengi · ISS-0077</span></div>
+              <div class="fm2"><span class="pt">Risco de segurança · R$ 464/dia em risco (estimativa) · trocar o par de conectores MC4</span><span class="en">Safety risk · R$ 464/day at risk (estimate) · replace the MC4 connector pair</span></div>
             </div>
-            <div class="meta"><b><span class="pt">Chat · Claude</span><span class="en">Chat · Claude</span></b><span class="status live">● <span class="pt">na Ona e no Claude</span><span class="en">in Ona and Claude</span></span></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Ona + Claude -->
+      <article class="row wide" id="interfaces">
+        <div class="rtext">
+          <div class="idx mono">03 · Ona</div>
+          <h3><small><span class="pt">O app</span><span class="en">The app</span></small><span class="pt">Na Ona ou no Claude.</span><span class="en">In Ona, or in Claude.</span></h3>
+          <p><span class="pt">A equipe vê a usina na Ona. O conector da Sight leva os mesmos dados para uma conversa no Claude.</span><span class="en">The team sees the plant in Ona. The Sight connector brings the same data into a Claude conversation.</span></p>
+          <div class="tabs" role="tablist" data-tabs="ona1">
+            <button type="button" role="tab" aria-selected="true" data-tab="0"><span class="pt">Ona</span><span class="en">Ona</span></button>
+            <button type="button" role="tab" aria-selected="false" data-tab="1"><span class="pt">Claude</span><span class="en">Claude</span></button>
+          </div>
+        </div>
+        <div class="rviz">
+          <div class="panes" data-panes="ona1">
+            <div class="pane on" data-pane="0">
+              <figure class="frame"><span class="syn"><span class="pt">Dados sintéticos</span><span class="en">Synthetic data</span></span>
+                <a href="img/ona/overview-en.jpg" class="en" target="_blank" rel="noopener"><img src="img/ona/overview-en.jpg" alt="Ona overview of a synthetic plant: what needs attention, plant exceptions, expected versus actual" width="1800" height="1125" loading="lazy"></a>
+                <a href="img/ona/overview-pt.jpg" class="pt" target="_blank" rel="noopener"><img src="img/ona/overview-pt.jpg" alt="Visão geral da Ona numa usina sintética: o que precisa de atenção, exceções da usina, esperado e real" width="1800" height="1125" loading="lazy"></a>
+              </figure>
+            </div>
+            <div class="pane" data-pane="1">
+              <div class="claude" role="img" aria-label="A Claude conversation using the Sight connector">
+                <div class="c-top"><span class="c-title"><span class="pt">Qual ocorrência olhar primeiro</span><span class="en">Which issue to look at first</span></span><span class="c-conn"><svg viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M6 8h12v4a6 6 0 0 1-12 0zM12 18v3"/></svg>Sight</span></div>
+                <div class="c-body">
+                  <div class="c-user"><span class="pt">O que é mais urgente na SY1, e preciso mandar uma equipe hoje?</span><span class="en">What is most urgent at SY1, and do I need to send a crew today?</span></div>
+                  <div class="c-tool"><svg viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M6 8h12v4a6 6 0 0 1-12 0zM12 18v3"/></svg><span class="pt">Usou list_issues e issue_detail</span><span class="en">Used list_issues and issue_detail</span><svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div>
+                  <div class="c-ans">
+                    <p><span class="pt">Comece pela <b>ISS-0077</b>: arco CC no conector MC4 da entrada IN09 do INV02, que está desligado e só rearma no local. É risco de segurança (conector queimado, risco de incêndio) e custa cerca de R$ 464 por dia (estimativa).</span><span class="en">Start with <b>ISS-0077</b>: a DC arc at the MC4 connector on INV02 input IN09. The inverter is off and only resets on site. It is a safety risk (burnt connector, fire risk) and costs about R$ 464 a day (estimate).</span></p>
+                    <p><span class="pt">Não precisa de outra equipe hoje: já havia uma no local às 10:40 (OS-SY1-0047), o que encerrou o prazo de emergência de 4 h, e a visita de 24/11 às 09:02 (equipe EQ-NORTE-1) já está agendada. Custa cerca de R$ 1.394, contra R$ 1.576 de um chamado hoje: economia de cerca de R$ 183.</span><span class="en">No extra crew needed today: one was already on site at 10:40 (OS-SY1-0047), which stopped the 4 h emergency clock, and the Nov 24 visit at 09:02 (crew EQ-NORTE-1) is already booked. It costs about R$ 1,394, against R$ 1,576 for an on-call today: about R$ 183 saved.</span></p>
+                    <p><span class="pt">Correção recomendada: trocar o par de conectores MC4 do INV02.</span><span class="en">Recommended fix: replace the INV02 MC4 connector pair.</span></p>
+                    <p class="c-src"><span class="pt">Fonte: Sight, ocorrências da SY1 (dados sintéticos), dados até 23/11/2026 12:00. Valores em R$ são estimativas.</span><span class="en">Source: Sight, SY1 issues (synthetic data), data up to Nov 23, 2026 12:00. R$ values are estimates.</span></p>
+                    <svg class="c-spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l1.600 6.200L19.500 5l-3.200 5.900L22 12l-5.700 1.100L19.500 19l-5.900-3.200L12 22l-1.600-6.200L4.500 19l3.200-5.900L2 12l5.700-1.100L4.500 5l5.900 3.200z"/></svg>
+                  </div>
+                </div>
+                <div class="c-input"><span><span class="pt">Responder ao Claude…</span><span class="en">Reply to Claude…</span></span><span class="c-send"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span></div>
+              </div>
+            </div>
           </div>
         </div>
       </article>
@@ -596,194 +595,91 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
   </div>
 </section>
 
-<!-- twin -->
+<!-- twin: portfolio to module -->
 <section class="block" id="twin">
   <div class="wrap">
     <div class="sec-head">
-      <div class="kicker"><span class="pt">Gêmeo digital</span><span class="en">Digital twin</span></div>
-      <h2><span class="pt">A usina inteira, do mapa ao módulo.</span><span class="en">The whole plant, from map to module.</span></h2>
-      <p><span class="pt">Cada inversor, string, mesa e módulo no lugar certo, com o histórico de todas as fontes.</span><span class="en">Every inverter, string, table and module in the right place, with the history from every source.</span></p>
+      <div class="kicker"><span class="pt">Ona · gêmeo digital</span><span class="en">Ona · digital twin</span></div>
+      <h2><span class="pt">A carteira inteira, do mapa até o módulo.</span><span class="en">The whole portfolio, from the map down to the module.</span></h2>
     </div>
-
-    <div class="feature">
-      <div class="ftext">
-        <div class="kicker" style="margin-bottom:12px"><span class="pt">Do mapa ao módulo</span><span class="en">Map to module</span></div>
-        <h3><span class="pt">Da usina inteira a um único módulo.</span><span class="en">From the whole plant to a single module.</span></h3>
-        <p><span class="pt">Comece pela usina, abra um inversor, siga até a string e chegue ao módulo. Em cada nível, o histórico de todas as fontes: leituras, inspeções, testes e ordens de serviço.</span><span class="en">Start with the plant, open an inverter, follow it to the string and down to the module. At every level, the history from every source: readings, inspections, tests and work orders.</span></p>
+    <div class="stepper" id="stepper">
+      <div class="steps" role="tablist">
+        <button type="button" role="tab" aria-selected="true" data-step="0"><b>1</b><span><span class="pt">Carteira</span><span class="en">Portfolio</span></span></button>
+        <button type="button" role="tab" aria-selected="false" data-step="1"><b>2</b><span><span class="pt">Usina</span><span class="en">Plant</span></span></button>
+        <button type="button" role="tab" aria-selected="false" data-step="2"><b>3</b><span><span class="pt">Blocos</span><span class="en">Blocks</span></span></button>
+        <button type="button" role="tab" aria-selected="false" data-step="3"><b>4</b><span><span class="pt">Módulos</span><span class="en">Modules</span></span></button>
       </div>
-      <div class="fviz">
-        <div class="crumbs" id="dlCrumbs" aria-hidden="true">
-          <span data-c="0"><span class="pt">Usina</span><span class="en">Plant</span></span><i data-c="1">›</i><span data-c="1">INV03</span><i data-c="2">›</i><span data-c="2">INV3-ST12</span><i data-c="3">›</i><span data-c="3"><span class="pt">Módulo 14</span><span class="en">Module 14</span></span>
-        </div>
-        <svg id="dl" class="dl" viewBox="0 0 480 300" role="img" aria-label="Zoom from the whole plant to inverter INV03, string INV3-ST12 and module 14">
-          <defs><filter id="dlGlow"><feGaussianBlur stdDeviation="8"/></filter></defs>
-          <g class="lv" data-lv="0" style="transform-origin:169px 165px">
-            <polygon points="41.5,147.4 41.5,244.5 423.5,244.5 425.4,74.7 144.2,74.7" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="1" stroke-dasharray="4 3"/>
-            <rect class="dl-tbl dl-hi" x="51.4" y="163.2" width="116.1" height="6.8"/><rect class="dl-tbl dl-hi" x="51.4" y="174.7" width="116.1" height="6.8"/><rect class="dl-tbl dl-hi" x="51.4" y="185.7" width="116.1" height="6.8"/><rect class="dl-tbl dl-hi" x="51.4" y="196.8" width="116.1" height="6.8"/><rect class="dl-tbl dl-hi" x="51.4" y="207.3" width="116.1" height="6.8"/><rect class="dl-tbl dl-hi" x="51.4" y="218.8" width="116.1" height="6.8"/><rect class="dl-tbl dl-hi" x="51.4" y="229.8" width="116.1" height="6.8"/><rect class="dl-tbl" x="175.6" y="86.6" width="116.1" height="6.8"/><rect class="dl-tbl" x="175.6" y="97.6" width="116.1" height="6.8"/><rect class="dl-tbl" x="175.6" y="108.1" width="116.1" height="6.8"/><rect class="dl-tbl" x="175.6" y="119.6" width="116.1" height="6.8"/><rect class="dl-tbl" x="175.6" y="130.7" width="116.1" height="6.8"/><rect class="dl-tbl" x="175.6" y="141.7" width="116.1" height="6.8"/><rect class="dl-tbl" x="175.6" y="152.7" width="116.1" height="6.8"/><rect class="dl-tbl" x="175.6" y="163.2" width="116.1" height="6.8"/><rect class="dl-tbl" x="175.6" y="174.7" width="116.1" height="6.8"/><rect class="dl-tbl" x="175.6" y="185.2" width="116.1" height="6.8"/><rect class="dl-tbl" x="175.6" y="196.8" width="116.1" height="6.8"/><rect class="dl-tbl" x="175.6" y="207.3" width="116.1" height="6.8"/><rect class="dl-tbl" x="175.6" y="218.8" width="116.1" height="6.8"/><rect class="dl-tbl" x="175.6" y="229.8" width="116.1" height="6.8"/><rect class="dl-tbl" x="299.8" y="86.6" width="116.1" height="6.8"/><rect class="dl-tbl" x="299.8" y="97.6" width="116.1" height="6.8"/><rect class="dl-tbl" x="299.8" y="108.1" width="116.1" height="6.8"/><rect class="dl-tbl" x="299.8" y="119.6" width="116.1" height="6.8"/><rect class="dl-tbl" x="299.8" y="130.7" width="116.1" height="6.8"/><rect class="dl-tbl" x="299.8" y="141.7" width="116.1" height="6.8"/><rect class="dl-tbl" x="299.8" y="152.7" width="116.1" height="6.8"/><rect class="dl-tbl" x="299.8" y="163.7" width="116.1" height="6.8"/><rect class="dl-tbl" x="299.8" y="174.7" width="116.1" height="6.8"/><rect class="dl-tbl" x="299.8" y="187.2" width="116.1" height="6.8"/><rect class="dl-tbl" x="299.8" y="198.7" width="116.1" height="6.8"/><rect class="dl-tbl" x="299.8" y="209.9" width="116.1" height="6.8"/><rect class="dl-tbl" x="299.8" y="221.1" width="116.1" height="6.8"/><rect class="dl-tbl" x="299.8" y="232.2" width="116.1" height="6.8"/>
-            <circle cx="169.4" cy="165.2" r="16" fill="none" stroke="#F3AF8A" stroke-width="1.2" class="dl-ring"/>
-            <rect x="290.0" y="106.6" width="7" height="7" fill="#F2F4F7"/><text x="300.5" y="122.1" class="dl-lbl">INV01</text><rect x="291.8" y="183.7" width="7" height="7" fill="#F2F4F7"/><text x="302.3" y="199.2" class="dl-lbl">INV02</text><rect x="165.9" y="161.7" width="7" height="7" fill="#F3AF8A"/><text x="176.4" y="159.2" class="dl-lbl" fill="#F3AF8A">INV03</text><rect x="165.9" y="205.7" width="7" height="7" fill="#F2F4F7"/><text x="176.4" y="221.2" class="dl-lbl">INV04</text>
-            <text x="16" y="24" class="dl-cap"><tspan class="pt">1,3 MWp · 70 strings · 1.890 módulos</tspan><tspan class="en">1.3 MWp · 70 strings · 1,890 modules</tspan></text>
-          </g>
-          <g class="lv" data-lv="1" style="transform-origin:380px 197px">
-            <rect x="24" y="96" width="92" height="110" rx="6" fill="#121C27" stroke="rgba(242,244,247,.4)"/>
-            <path d="M24 206 L116 96" stroke="rgba(242,244,247,.4)"/>
-            <text x="70" y="226" text-anchor="middle" class="dl-name">INV03</text>
-            <path d="M116 151 H150" stroke="rgba(127,178,255,.6)" stroke-dasharray="3 3"/>
-            <text x="170" y="30" class="dl-cap"><tspan class="pt">Corrente por string</tspan><tspan class="en">Current per string</tspan></text>
-            <rect x="170" y="44.0" width="216.7" height="8" rx="2" fill="rgba(127,178,255,.55)"/><text x="160" y="51.5" text-anchor="end" class="dl-lbl">ST1</text><rect x="170" y="57.5" width="212.5" height="8" rx="2" fill="rgba(127,178,255,.55)"/><rect x="170" y="71.0" width="220.8" height="8" rx="2" fill="rgba(127,178,255,.55)"/><rect x="170" y="84.5" width="216.7" height="8" rx="2" fill="rgba(127,178,255,.55)"/><rect x="170" y="98.0" width="212.5" height="8" rx="2" fill="rgba(127,178,255,.55)"/><rect x="170" y="111.5" width="216.7" height="8" rx="2" fill="rgba(127,178,255,.55)"/><rect x="170" y="125.0" width="220.8" height="8" rx="2" fill="rgba(127,178,255,.55)"/><rect x="170" y="138.5" width="216.7" height="8" rx="2" fill="rgba(127,178,255,.55)"/><rect x="170" y="152.0" width="212.5" height="8" rx="2" fill="rgba(127,178,255,.55)"/><rect x="170" y="165.5" width="216.7" height="8" rx="2" fill="rgba(127,178,255,.55)"/><rect x="170" y="179.0" width="220.8" height="8" rx="2" fill="rgba(127,178,255,.55)"/><rect x="170" y="192.5" width="170.8" height="8" rx="2" fill="#FFA24D"/><text x="160" y="200.0" text-anchor="end" class="dl-lbl" fill="#FFC69A">ST12</text><rect x="170" y="206.0" width="216.7" height="8" rx="2" fill="rgba(127,178,255,.55)"/><rect x="170" y="219.5" width="212.5" height="8" rx="2" fill="rgba(127,178,255,.55)"/><rect x="170" y="233.0" width="216.7" height="8" rx="2" fill="rgba(127,178,255,.55)"/><rect x="170" y="246.5" width="220.8" height="8" rx="2" fill="rgba(127,178,255,.55)"/><rect x="170" y="260.0" width="216.7" height="8" rx="2" fill="rgba(127,178,255,.55)"/><text x="160" y="267.5" text-anchor="end" class="dl-lbl">ST17</text>
-            <text x="380" y="201" class="dl-lbl" fill="#FFC69A"><tspan class="pt">14,1 A vs 15,2 A</tspan><tspan class="en">14.1 A vs 15.2 A</tspan></text>
-          </g>
-          <g class="lv" data-lv="2" style="transform-origin:241px 180px">
-            <text x="34" y="66" class="dl-cap"><tspan class="pt">Mesa R1C02</tspan><tspan class="en">Table R1C02</tspan></text>
-            <rect x="28" y="84" width="424" height="140" rx="4" fill="none" stroke="rgba(242,244,247,.18)"/>
-            <rect class="dl-mod" x="34.0" y="112" width="13.4" height="40"/><rect class="dl-mod" x="49.4" y="112" width="13.4" height="40"/><rect class="dl-mod" x="64.8" y="112" width="13.4" height="40"/><rect class="dl-mod" x="80.2" y="112" width="13.4" height="40"/><rect class="dl-mod" x="95.6" y="112" width="13.4" height="40"/><rect class="dl-mod" x="111.0" y="112" width="13.4" height="40"/><rect class="dl-mod" x="126.4" y="112" width="13.4" height="40"/><rect class="dl-mod" x="141.8" y="112" width="13.4" height="40"/><rect class="dl-mod" x="157.2" y="112" width="13.4" height="40"/><rect class="dl-mod" x="172.6" y="112" width="13.4" height="40"/><rect class="dl-mod" x="188.0" y="112" width="13.4" height="40"/><rect class="dl-mod" x="203.4" y="112" width="13.4" height="40"/><rect class="dl-mod" x="218.8" y="112" width="13.4" height="40"/><rect class="dl-mod" x="234.2" y="112" width="13.4" height="40"/><rect class="dl-mod" x="249.6" y="112" width="13.4" height="40"/><rect class="dl-mod" x="265.0" y="112" width="13.4" height="40"/><rect class="dl-mod" x="280.4" y="112" width="13.4" height="40"/><rect class="dl-mod" x="295.8" y="112" width="13.4" height="40"/><rect class="dl-mod" x="311.2" y="112" width="13.4" height="40"/><rect class="dl-mod" x="326.6" y="112" width="13.4" height="40"/><rect class="dl-mod" x="342.0" y="112" width="13.4" height="40"/><rect class="dl-mod" x="357.4" y="112" width="13.4" height="40"/><rect class="dl-mod" x="372.8" y="112" width="13.4" height="40"/><rect class="dl-mod" x="388.2" y="112" width="13.4" height="40"/><rect class="dl-mod" x="403.6" y="112" width="13.4" height="40"/><rect class="dl-mod" x="419.0" y="112" width="13.4" height="40"/><rect class="dl-mod" x="434.4" y="112" width="13.4" height="40"/><text x="34" y="104" class="dl-lbl">INV3-ST11</text><rect class="dl-mod" x="34.0" y="160" width="13.4" height="40" style="fill:rgba(255,162,77,.16)"/><rect class="dl-mod" x="49.4" y="160" width="13.4" height="40" style="fill:rgba(255,162,77,.16)"/><rect class="dl-mod" x="64.8" y="160" width="13.4" height="40" style="fill:rgba(255,162,77,.16)"/><rect class="dl-mod" x="80.2" y="160" width="13.4" height="40" style="fill:rgba(255,162,77,.16)"/><rect class="dl-mod" x="95.6" y="160" width="13.4" height="40" style="fill:rgba(255,162,77,.16)"/><rect class="dl-mod" x="111.0" y="160" width="13.4" height="40" style="fill:rgba(255,162,77,.16)"/><rect class="dl-mod" x="126.4" y="160" width="13.4" height="40" style="fill:rgba(255,162,77,.16)"/><rect class="dl-mod" x="141.8" y="160" width="13.4" height="40" style="fill:rgba(255,162,77,.16)"/><rect class="dl-mod" x="157.2" y="160" width="13.4" height="40" style="fill:rgba(255,162,77,.16)"/><rect class="dl-mod" x="172.6" y="160" width="13.4" height="40" style="fill:rgba(255,162,77,.16)"/><rect class="dl-mod" x="188.0" y="160" width="13.4" height="40" style="fill:rgba(255,162,77,.16)"/><rect class="dl-mod" x="203.4" y="160" width="13.4" height="40" style="fill:rgba(255,162,77,.16)"/><rect class="dl-mod" x="218.8" y="160" width="13.4" height="40" style="fill:rgba(255,162,77,.16)"/><rect class="dl-mod" x="234.2" y="160" width="13.4" height="40" style="fill:#FFA24D"/><rect class="dl-mod" x="249.6" y="160" width="13.4" height="40" style="fill:rgba(255,162,77,.16)"/><rect class="dl-mod" x="265.0" y="160" width="13.4" height="40" style="fill:rgba(255,162,77,.16)"/><rect class="dl-mod" x="280.4" y="160" width="13.4" height="40" style="fill:rgba(255,162,77,.16)"/><rect class="dl-mod" x="295.8" y="160" width="13.4" height="40" style="fill:rgba(255,162,77,.16)"/><rect class="dl-mod" x="311.2" y="160" width="13.4" height="40" style="fill:rgba(255,162,77,.16)"/><rect class="dl-mod" x="326.6" y="160" width="13.4" height="40" style="fill:rgba(255,162,77,.16)"/><rect class="dl-mod" x="342.0" y="160" width="13.4" height="40" style="fill:rgba(255,162,77,.16)"/><rect class="dl-mod" x="357.4" y="160" width="13.4" height="40" style="fill:rgba(255,162,77,.16)"/><rect class="dl-mod" x="372.8" y="160" width="13.4" height="40" style="fill:rgba(255,162,77,.16)"/><rect class="dl-mod" x="388.2" y="160" width="13.4" height="40" style="fill:rgba(255,162,77,.16)"/><rect class="dl-mod" x="403.6" y="160" width="13.4" height="40" style="fill:rgba(255,162,77,.16)"/><rect class="dl-mod" x="419.0" y="160" width="13.4" height="40" style="fill:rgba(255,162,77,.16)"/><rect class="dl-mod" x="434.4" y="160" width="13.4" height="40" style="fill:rgba(255,162,77,.16)"/><text x="34" y="218" class="dl-lbl" fill="#FFC69A">INV3-ST12 · <tspan class="pt">−7,4%</tspan><tspan class="en">−7.4%</tspan></text>
-            <rect x="231.2" y="157" width="19.4" height="46" rx="3" fill="none" stroke="#F3AF8A" stroke-width="1.4" class="dl-ring"/>
-            <text x="240.9" y="244" text-anchor="middle" class="dl-lbl" fill="#F3AF8A"><tspan class="pt">módulo 14</tspan><tspan class="en">module 14</tspan></text>
-          </g>
-          <g class="lv on" data-lv="3" style="transform-origin:240px 150px">
-            <rect x="34" y="28" width="144" height="232" rx="4" fill="#0E1823" stroke="rgba(242,244,247,.5)"/>
-            <rect x="40" y="34" width="20" height="20" fill="#1C2C40" stroke="rgba(190,215,255,.25)" stroke-width=".6"/><rect x="62" y="34" width="20" height="20" fill="#1C2C40" stroke="rgba(190,215,255,.25)" stroke-width=".6"/><rect x="84" y="34" width="20" height="20" fill="#1C2C40" stroke="rgba(190,215,255,.25)" stroke-width=".6"/><rect x="106" y="34" width="20" height="20" fill="#1C2C40" stroke="rgba(190,215,255,.25)" stroke-width=".6"/><rect x="128" y="34" width="20" height="20" fill="#1C2C40" stroke="rgba(190,215,255,.25)" stroke-width=".6"/><rect x="150" y="34" width="20" height="20" fill="#1C2C40" stroke="rgba(190,215,255,.25)" stroke-width=".6"/><rect x="40" y="56" width="20" height="20" fill="#1C2C40" stroke="rgba(190,215,255,.25)" stroke-width=".6"/><rect x="62" y="56" width="20" height="20" fill="#1C2C40" stroke="rgba(190,215,255,.25)" stroke-width=".6"/><rect x="84" y="56" width="20" height="20" fill="#1C2C40" stroke="rgba(190,215,255,.25)" stroke-width=".6"/><rect x="106" y="56" width="20" height="20" fill="#1C2C40" stroke="rgba(190,215,255,.25)" stroke-width=".6"/><rect x="128" y="56" width="20" height="20" fill="#1C2C40" stroke="rgba(190,215,255,.25)" stroke-width=".6"/><rect x="150" y="56" width="20" height="20" fill="#1C2C40" stroke="rgba(190,215,255,.25)" stroke-width=".6"/><rect x="40" y="78" width="20" height="20" fill="#1C2C40" stroke="rgba(190,215,255,.25)" stroke-width=".6"/><rect x="62" y="78" width="20" height="20" fill="#1C2C40" stroke="rgba(190,215,255,.25)" stroke-width=".6"/><rect x="84" y="78" width="20" height="20" fill="#1C2C40" stroke="rgba(190,215,255,.25)" stroke-width=".6"/><rect x="106" y="78" width="20" height="20" fill="#1C2C40" stroke="rgba(190,215,255,.25)" stroke-width=".6"/><rect x="128" y="78" width="20" height="20" fill="#1C2C40" stroke="rgba(190,215,255,.25)" stroke-width=".6"/><rect x="150" y="78" width="20" height="20" fill="#1C2C40" stroke="rgba(190,215,255,.25)" stroke-width=".6"/><rect x="40" y="100" width="20" height="20" fill="#1C2C40" stroke="rgba(190,215,255,.25)" stroke-width=".6"/><rect x="62" y="100" width="20" height="20" fill="#1C2C40" stroke="rgba(190,215,255,.25)" stroke-width=".6"/><rect x="84" y="100" width="20" height="20" fill="#1C2C40" stroke="rgba(190,215,255,.25)" stroke-width=".6"/><rect x="106" y="100" width="20" height="20" fill="#1C2C40" stroke="rgba(190,215,255,.25)" stroke-width=".6"/><rect x="128" y="100" width="20" height="20" fill="#1C2C40" stroke="rgba(190,215,255,.25)" stroke-width=".6"/><rect x="150" y="100" width="20" height="20" fill="#1C2C40" stroke="rgba(190,215,255,.25)" stroke-width=".6"/><rect x="40" y="122" width="20" height="20" fill="#1C2C40" stroke="rgba(190,215,255,.25)" stroke-width=".6"/><rect x="62" y="122" width="20" height="20" fill="#1C2C40" stroke="rgba(190,215,255,.25)" stroke-width=".6"/><rect x="84" y="122" width="20" height="20" fill="#1C2C40" stroke="rgba(190,215,255,.25)" stroke-width=".6"/><rect x="106" y="122" width="20" height="20" fill="#1C2C40" stroke="rgba(190,215,255,.25)" stroke-width=".6"/><rect x="128" y="122" width="20" height="20" fill="#1C2C40" stroke="rgba(190,215,255,.25)" stroke-width=".6"/><rect x="150" y="122" width="20" height="20" fill="#1C2C40" stroke="rgba(190,215,255,.25)" stroke-width=".6"/><rect x="40" y="144" width="20" height="20" fill="#1C2C40" stroke="rgba(190,215,255,.25)" stroke-width=".6"/><rect x="62" y="144" width="20" height="20" fill="#1C2C40" stroke="rgba(190,215,255,.25)" stroke-width=".6"/><rect x="84" y="144" width="20" height="20" fill="#1C2C40" stroke="rgba(190,215,255,.25)" stroke-width=".6"/><rect x="106" y="144" width="20" height="20" fill="#1C2C40" stroke="rgba(190,215,255,.25)" stroke-width=".6"/><rect x="128" y="144" width="20" height="20" fill="#1C2C40" stroke="rgba(190,215,255,.25)" stroke-width=".6"/><rect x="150" y="144" width="20" height="20" fill="#1C2C40" stroke="rgba(190,215,255,.25)" stroke-width=".6"/><rect x="40" y="166" width="20" height="20" fill="#1C2C40" stroke="rgba(190,215,255,.25)" stroke-width=".6"/><rect x="62" y="166" width="20" height="20" fill="#1C2C40" stroke="rgba(190,215,255,.25)" stroke-width=".6"/><rect x="84" y="166" width="20" height="20" fill="#1C2C40" stroke="rgba(190,215,255,.25)" stroke-width=".6"/><rect x="106" y="166" width="20" height="20" fill="#1C2C40" stroke="rgba(190,215,255,.25)" stroke-width=".6"/><rect x="128" y="166" width="20" height="20" fill="#1C2C40" stroke="rgba(190,215,255,.25)" stroke-width=".6"/><rect x="150" y="166" width="20" height="20" fill="#1C2C40" stroke="rgba(190,215,255,.25)" stroke-width=".6"/><rect x="40" y="188" width="20" height="20" fill="#1C2C40" stroke="rgba(190,215,255,.25)" stroke-width=".6"/><rect x="62" y="188" width="20" height="20" fill="#1C2C40" stroke="rgba(190,215,255,.25)" stroke-width=".6"/><rect x="84" y="188" width="20" height="20" fill="#1C2C40" stroke="rgba(190,215,255,.25)" stroke-width=".6"/><rect x="106" y="188" width="20" height="20" fill="#FF9A3D" opacity=".85" stroke="rgba(190,215,255,.25)" stroke-width=".6"/><rect x="128" y="188" width="20" height="20" fill="#1C2C40" stroke="rgba(190,215,255,.25)" stroke-width=".6"/><rect x="150" y="188" width="20" height="20" fill="#1C2C40" stroke="rgba(190,215,255,.25)" stroke-width=".6"/><rect x="40" y="210" width="20" height="20" fill="#1C2C40" stroke="rgba(190,215,255,.25)" stroke-width=".6"/><rect x="62" y="210" width="20" height="20" fill="#1C2C40" stroke="rgba(190,215,255,.25)" stroke-width=".6"/><rect x="84" y="210" width="20" height="20" fill="#FF9A3D" opacity=".85" stroke="rgba(190,215,255,.25)" stroke-width=".6"/><rect x="106" y="210" width="20" height="20" fill="#FF9A3D" opacity=".85" stroke="rgba(190,215,255,.25)" stroke-width=".6"/><rect x="128" y="210" width="20" height="20" fill="#1C2C40" stroke="rgba(190,215,255,.25)" stroke-width=".6"/><rect x="150" y="210" width="20" height="20" fill="#1C2C40" stroke="rgba(190,215,255,.25)" stroke-width=".6"/><rect x="40" y="232" width="20" height="20" fill="#1C2C40" stroke="rgba(190,215,255,.25)" stroke-width=".6"/><rect x="62" y="232" width="20" height="20" fill="#1C2C40" stroke="rgba(190,215,255,.25)" stroke-width=".6"/><rect x="84" y="232" width="20" height="20" fill="#FF9A3D" opacity=".85" stroke="rgba(190,215,255,.25)" stroke-width=".6"/><rect x="106" y="232" width="20" height="20" fill="#FF9A3D" opacity=".85" stroke="rgba(190,215,255,.25)" stroke-width=".6"/><rect x="128" y="232" width="20" height="20" fill="#1C2C40" stroke="rgba(190,215,255,.25)" stroke-width=".6"/><rect x="150" y="232" width="20" height="20" fill="#1C2C40" stroke="rgba(190,215,255,.25)" stroke-width=".6"/>
-            <circle cx="106" cy="231" r="26" fill="rgba(255,154,61,.25)" filter="url(#dlGlow)"/>
-            <rect x="90" y="262" width="32" height="10" rx="2" fill="#121C27" stroke="rgba(242,244,247,.5)"/>
-            <text x="106" y="290" text-anchor="middle" class="dl-lbl"><tspan class="pt">caixa de junção</tspan><tspan class="en">junction box</tspan></text>
-            <rect x="206" y="40" width="258" height="214" rx="10" fill="#121C27" stroke="rgba(242,244,247,.16)"/>
-            <text x="224" y="68" class="dl-name"><tspan class="pt">Módulo 14</tspan><tspan class="en">Module 14</tspan></text>
-            <text x="224" y="86" class="dl-lbl" fill="#6E7C8E"><tspan class="pt">INV3-ST12 · mesa R1C02</tspan><tspan class="en">INV3-ST12 · table R1C02</tspan></text>
-            <line x1="224" y1="100" x2="446" y2="100" stroke="rgba(242,244,247,.08)"/>
-            <circle cx="229" cy="122" r="3.5" fill="#FFA24D"/>
-            <text x="242" y="126" class="dl-row"><tspan class="pt">fev · IR aéreo</tspan><tspan class="en">Feb · aerial IR</tspan></text>
-            <text x="242" y="142" class="dl-sub"><tspan class="pt">ponto quente na caixa de junção</tspan><tspan class="en">hot spot at junction box</tspan></text>
-            <circle cx="229" cy="170" r="3.5" fill="#9AA7B8"/>
-            <text x="242" y="174" class="dl-row"><tspan class="pt">mai · ordem de serviço</tspan><tspan class="en">May · work order</tspan></text>
-            <text x="242" y="190" class="dl-sub"><tspan class="pt">conector trocado</tspan><tspan class="en">connector replaced</tspan></text>
-            <circle cx="229" cy="218" r="3.5" fill="#7FB2FF"/>
-            <text x="242" y="222" class="dl-row"><tspan class="pt">hoje · leitura</tspan><tspan class="en">today · reading</tspan></text>
-            <text x="242" y="238" class="dl-sub"><tspan class="pt">corrente da string −7,4%</tspan><tspan class="en">string current −7.4%</tspan></text>
-          </g>
-        </svg>
-        <div class="dl-steps" id="dlSteps" aria-hidden="true"><span></span><span></span><span></span><span class="on"></span></div>
-      </div>
-    </div>
-    <div class="feature flip">
-      <div class="ftext">
-        <div class="kicker" style="margin-bottom:12px"><span class="pt">Alertas</span><span class="en">Alerts</span></div>
-        <h3><span class="pt">Alertas que entendem o céu.</span><span class="en">Alerts that understand the sky.</span></h3>
-        <p><span class="pt">Uma nuvem passa e derruba dezenas de strings. A maioria dos sistemas dispara alarmes. A Sight sabe onde está a sombra, conta a perda e só sinaliza a string que continua baixa fora dela.</span><span class="en">A cloud passes and drops dozens of strings. Most systems fire alarms. Sight knows where the shade is, counts the loss, and only flags the string that stays low outside it.</span></p>
-        <p class="fine"><span class="pt">Exemplo de regra: só sinaliza após 30 min, 3% abaixo do esperado, com POA acima de 300 W/m² e fora da sombra prevista.</span><span class="en">Example rule: flags only after 30 min at 3% below expected, with POA above 300 W/m² and outside modeled shade.</span></p>
-      </div>
-      <div class="fviz">
-        <svg id="fa" viewBox="0 0 480 300" role="img" aria-label="Cloud shadow moving over solar tables">
-          <defs><filter id="blurA"><feGaussianBlur stdDeviation="14"/></filter><filter id="blurB"><feGaussianBlur stdDeviation="6"/></filter></defs>
-          <g id="faT"></g>
-          <ellipse id="faShade" cx="180" cy="150" rx="85" ry="110" fill="rgba(0,4,10,.45)" filter="url(#blurB)"/>
-          <ellipse id="faCloud" cx="150" cy="105" rx="80" ry="64" fill="rgba(255,255,255,.55)" filter="url(#blurA)"/>
-          <g id="faFlagLbl" font-family="JetBrains Mono, monospace" font-size="11">
-            <rect id="faChip" x="376" y="96" width="100" height="20" rx="10" fill="rgba(255,154,61,.92)"/>
-            <text id="faChipT" x="426" y="110" text-anchor="middle" fill="#1A0E02"><tspan class="pt">−7,4% · alerta</tspan><tspan class="en">−7.4% · flag</tspan></text>
-          </g>
-        </svg>
-        <div class="readout"><span><span class="pt">Strings na sombra</span><span class="en">Strings shaded</span> <b id="faN">20</b></span><span><span class="pt">Perda prevista</span><span class="en">Modeled loss</span> <b id="faKw">−190 kW</b></span><span><span class="pt">Alertas</span><span class="en">Alerts</span> <b id="faA">1</b></span></div>
-      </div>
-    </div>
-
-    <div class="feature">
-      <div class="ftext">
-        <div class="kicker" style="margin-bottom:12px"><span class="pt">Quadro da equipe</span><span class="en">Team board</span></div>
-        <h3><span class="pt">Notas, fotos e vínculos direto na usina.</span><span class="en">Notes, photos and links right on the plant.</span></h3>
-        <p><span class="pt">Fixe qualquer gráfico, tabela ou equipamento como um cartão sobre o mapa. Ligue cartões entre si ou a um equipamento, anexe fotos de campo e responda no próprio cartão. Notas podem ser só suas ou da equipe.</span><span class="en">Pin any chart, table or piece of equipment as a card on the map. Link cards to each other or to equipment, attach field photos and reply inside the card. Notes can be yours only or shared with the team.</span></p>
-        <p class="fine"><span class="pt">Vínculos automáticos ligam cada cartão à sua origem; os seus ficam em destaque.</span><span class="en">Auto links tie each card to where it came from; the ones you draw stand out.</span></p>
-      </div>
-      <div class="fviz">
-        <div class="board" aria-hidden="true">
-          <svg class="bsvg" viewBox="0 0 480 300" preserveAspectRatio="none">
-            <defs><linearGradient id="bg2" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#132131"/><stop offset="1" stop-color="#0D1824"/></linearGradient></defs>
-            <rect width="480" height="300" fill="url(#bg2)"/>
-            <g fill="rgba(28,44,64,.9)" stroke="rgba(190,215,255,.3)" stroke-width=".6">
-              <rect x="180" y="30" width="10" height="110"/><rect x="198" y="30" width="10" height="110"/><rect x="216" y="30" width="10" height="110"/><rect x="234" y="30" width="10" height="110"/><rect x="252" y="30" width="10" height="110"/><rect x="270" y="30" width="10" height="110"/><rect x="288" y="30" width="10" height="110"/>
-              <rect x="180" y="160" width="10" height="110"/><rect x="198" y="160" width="10" height="110"/><rect x="216" y="160" width="10" height="110"/><rect x="234" y="160" width="10" height="110"/><rect x="252" y="160" width="10" height="110"/><rect x="270" y="160" width="10" height="110"/><rect x="288" y="160" width="10" height="110"/>
-            </g>
-            <rect x="234" y="85" width="10" height="55" fill="rgba(255,160,70,.6)" stroke="#FFB067" stroke-width="1"/>
-            <path id="bl1" d="M136 70 C190 70 200 112 232 112" fill="none" stroke="#7FB2FF" stroke-width="1.6"/>
-            <path d="M136 210 C190 210 210 140 236 136" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="1.2" stroke-dasharray="4 4"/>
-            <path class="drawlink" d="M350 232 C300 232 270 200 252 196" fill="none" stroke="#7FB2FF" stroke-width="1.6"/>
-            <circle r="2.6" fill="#7FB2FF"><animateMotion dur="2.6s" repeatCount="indefinite"><mpath href="#bl1"/></animateMotion></circle>
-            <g class="cursor"><path d="M352 230 l0 14 l4 -4 l3 6 l2 -1 l-3 -6 l5 0 z" fill="#fff" stroke="#0B121A" stroke-width=".8"/></g>
-          </svg>
-          <div class="bcard" style="left:2%;top:5%;width:27%"><b><span class="pt">Nota da equipe</span><span class="en">Team note</span></b> · Rafael M.<img src="img/rgb.jpg" alt=""><span class="pt">Tampa trincada na R1C02.</span><span class="en">Lid cracked on R1C02.</span></div>
-          <div class="bcard reply" style="left:2%;top:54%;width:27%"><b>Ana S.</b> <span class="pt">Bate com o IR de fev. Abrindo OS.</span><span class="en">Matches the Feb IR. Opening a WO.</span></div>
-          <div class="bcard" style="left:73%;top:8%;width:25%"><span class="chip chip-s3">S3</span> <b>INV3-ST12</b><br><span class="pt">−7,4% · 52 min</span><span class="en">−7.4% · 52 min</span></div>
-          <div class="bcard sticky" style="left:73%;top:68%;width:25%"><b><span class="pt">Só eu</span><span class="en">Only me</span></b><br><span class="pt">Rever após a chuva.</span><span class="en">Check again after rain.</span></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="feature flip">
-      <div class="ftext">
-        <div class="kicker" style="margin-bottom:12px"><span class="pt">Unifilar</span><span class="en">Single-line</span></div>
-        <h3><span class="pt">Um unifilar vivo, que mostra o que cai junto.</span><span class="en">A live single-line that shows what goes down with it.</span></h3>
-        <p><span class="pt">O fluxo de potência aparece no diagrama, ramo por ramo. Quando um disjuntor abre, o ramo para e a Sight mostra tudo o que ele derruba: strings, módulos e a potência perdida.</span><span class="en">Power flow shows up in the diagram, branch by branch. When a breaker opens, the branch stops and Sight shows everything it takes down: strings, modules and the power lost.</span></p>
-        <p class="fine"><span class="pt">Símbolos IEC, camadas de potência, comunicação e auxiliares separadas.</span><span class="en">IEC symbols, with separate power, comms and auxiliary layers.</span></p>
-      </div>
-      <div class="fviz">
-        <svg class="sld" id="sld" viewBox="0 0 480 270" role="img" aria-label="Single-line diagram with power flow">
-          <g id="brs">
-            <g class="br" data-i="0"><path class="slf" d="M44 40 H222" style="animation-duration:.9s"/><rect class="sym" x="10" y="31" width="34" height="18"/><path class="sl" d="M10 49 L44 31"/><rect class="sym" x="96" y="28" width="24" height="24"/><path class="sl" d="M96 52 L120 28"/><text class="slk" x="130" y="34">241 kW</text></g>
-            <g class="br" data-i="1"><path class="slf" d="M44 95 H222" style="animation-duration:.9s"/><rect class="sym" x="10" y="86" width="34" height="18"/><path class="sl" d="M10 104 L44 86"/><rect class="sym" x="96" y="83" width="24" height="24"/><path class="sl" d="M96 107 L120 83"/><text class="slk" x="130" y="89" id="k2">238 kW</text>
-              <g class="bk-closed"><rect x="186" y="89" width="12" height="12" fill="#0B121A" stroke="#fff"/></g>
-              <g class="bk-open"><rect x="186" y="89" width="12" height="12" fill="#0B121A" stroke="#FFA24D"/><path d="M186 101 L200 84" stroke="#FFA24D" stroke-width="1.6"/></g>
-            </g>
-            <g class="br" data-i="2"><path class="slf" d="M44 150 H222" style="animation-duration:.9s"/><rect class="sym" x="10" y="141" width="34" height="18"/><path class="sl" d="M10 159 L44 141"/><rect class="sym" x="96" y="138" width="24" height="24"/><path class="sl" d="M96 162 L120 138"/><text class="slk" x="130" y="144">236 kW</text></g>
-            <g class="br" data-i="3"><path class="slf" d="M44 205 H222" style="animation-duration:.9s"/><rect class="sym" x="10" y="196" width="34" height="18"/><path class="sl" d="M10 214 L44 196"/><rect class="sym" x="96" y="193" width="24" height="24"/><path class="sl" d="M96 217 L120 193"/><text class="slk" x="130" y="199">240 kW</text></g>
-          </g>
-          <path d="M222 28 V218" stroke="#fff" stroke-width="3"/>
-          <text class="slt" x="208" y="236">QGBT</text>
-          <g id="main"><path class="slf" d="M222 122 H282 M330 122 H388 M404 122 H470" style="animation-duration:.5s"/></g>
-          <circle class="sym" cx="296" cy="122" r="15"/><circle class="sym" cx="316" cy="122" r="15"/>
-          <rect class="sym" x="388" y="114" width="16" height="16"/><path class="sl" d="M388 130 L404 114"/>
-          <text class="slt" x="290" y="152">TR-01</text>
-          <text class="slk" x="234" y="114" id="kbus">955 kW</text>
-          <text class="slk" x="416" y="114" id="kgrid">947 kW</text>
-          <text class="slt" x="416" y="146"><tspan class="pt">rede 13,8 kV</tspan><tspan class="en">grid 13.8 kV</tspan></text>
-          <g class="trace"><rect x="6" y="80" width="208" height="30" rx="6" fill="none" stroke="#FFA24D" stroke-width="1.2" stroke-dasharray="3 3"/></g>
-          <g class="tripmsg" font-family="JetBrains Mono, monospace" font-size="11">
-            <rect x="10" y="236" width="300" height="26" rx="13" fill="rgba(255,154,61,.14)" stroke="rgba(255,154,61,.5)"/>
-            <text x="24" y="253" fill="#FFC69A"><tspan class="pt">INV02 abriu · cai junto: 18 strings, 486 módulos</tspan><tspan class="en">INV02 open · takes down 18 strings, 486 modules</tspan></text>
-          </g>
-          <text class="slt" x="14" y="24">PV</text><text class="slt" x="94" y="22"><tspan class="pt">inversor</tspan><tspan class="en">inverter</tspan></text>
-        </svg>
-      </div>
+      <figure class="frame stage"><span class="syn"><span class="pt">Dados sintéticos</span><span class="en">Synthetic data</span></span>
+        <div class="slayer on" data-i="0"><img class="en" src="img/ona/portfolio-en.jpg" alt="Ona portfolio ranking of six synthetic plants" width="1800" height="1190" loading="lazy"><img class="pt" src="img/ona/portfolio-pt.jpg" alt="Ranking da carteira na Ona, seis usinas sintéticas" width="1800" height="1190" loading="lazy"></div>
+        <div class="slayer" data-i="1"><img class="en" src="img/ona/w-plant-en.jpg" alt="Ona map of the plant on a satellite base" width="1800" height="1000" loading="lazy"><img class="pt" src="img/ona/w-plant-pt.jpg" alt="Mapa da Ona da usina sobre base de satélite" width="1800" height="1000" loading="lazy"></div>
+        <div class="slayer" data-i="2"><img class="en" src="img/ona/w-block-en.jpg" alt="Ona map zoomed to power blocks, trackers and the stopped inverter" width="1800" height="1000" loading="lazy"><img class="pt" src="img/ona/w-block-pt.jpg" alt="Mapa da Ona aproximado nos blocos, rastreadores e inversores parados" width="1800" height="1000" loading="lazy"></div>
+        <div class="slayer" data-i="3"><img class="en" src="img/ona/w-table-en.jpg" alt="Ona map zoomed to tables and modules" width="1800" height="1000" loading="lazy"><img class="pt" src="img/ona/w-table-pt.jpg" alt="Mapa da Ona aproximado em mesas e módulos" width="1800" height="1000" loading="lazy"></div>
+      </figure>
+      <p class="scap" id="scap">
+        <span data-c="0"><span class="pt">Carteira: as usinas em ordem de onde agir primeiro, com R$ por dia em risco (estimativa).</span><span class="en">Portfolio: plants in order of where to act first, with R$ per day at risk (estimate).</span></span>
+        <span data-c="1" hidden><span class="pt">Usina: base de satélite, equipamentos e ocorrências abertas no mesmo mapa.</span><span class="en">Plant: satellite base, equipment and open issues on one map.</span></span>
+        <span data-c="2" hidden><span class="pt">Blocos: rastreadores, strings e o inversor parado.</span><span class="en">Blocks: trackers, strings and the stopped inverter.</span></span>
+        <span data-c="3" hidden><span class="pt">Módulos: até cada mesa e cada módulo.</span><span class="en">Modules: down to each table and module.</span></span>
+      </p>
     </div>
   </div>
 </section>
 
-<!-- ona + claude: real renders, synthetic data (D-291) -->
+<!-- sky -->
+<section class="block" id="sky">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker"><span class="pt">Ona · satélite</span><span class="en">Ona · satellite</span></div>
+      <h2><span class="pt">Alertas que entendem o céu.</span><span class="en">Alerts that understand the sky.</span></h2>
+      <p><span class="pt">Imagens de satélite reais ao lado dos dados da usina. O Mengi separa uma nuvem passageira de um inversor parado.</span><span class="en">Real satellite imagery next to the plant's own data. Mengi tells a passing cloud from a stopped inverter.</span></p>
+    </div>
+    <div class="tri">
+      <figure class="tcard"><span class="syn"><span class="pt">Dados sintéticos</span><span class="en">Synthetic data</span></span>
+        <div class="timg crop-plant"><img class="en" src="img/ona/map-en.jpg" alt="Ona map of the plant on a satellite base, with equipment and open issues" loading="lazy" width="1410" height="680"><img class="pt" src="img/ona/map-pt.jpg" alt="Mapa da Ona da usina sobre base de satélite, com equipamentos e ocorrências" loading="lazy" width="1410" height="680"></div>
+        <figcaption><b><span class="pt">Base de satélite</span><span class="en">Satellite base</span></b><span class="pt">Usina e equipamentos no mapa.</span><span class="en">Plant and equipment on the map.</span></figcaption></figure>
+      <figure class="tcard"><span class="syn"><span class="pt">Imagem real</span><span class="en">Real imagery</span></span>
+        <div class="timg"><img class="en" src="img/ona/sky-en.jpg" alt="GOES-19 cloud image over the plant with the cloud index and sun lost" loading="lazy" width="472" height="850"><img class="pt" src="img/ona/sky-pt.jpg" alt="Imagem de nuvens GOES-19 sobre a usina, com índice de nuvem e sol perdido" loading="lazy" width="472" height="850"></div>
+        <figcaption><b><span class="pt">Nuvens · GOES-19</span><span class="en">Clouds · GOES-19</span></b><span class="pt">Uma imagem a cada 10 minutos.</span><span class="en">One image every 10 minutes.</span></figcaption></figure>
+      <figure class="tcard"><span class="syn"><span class="pt">Imagem real</span><span class="en">Real imagery</span></span>
+        <div class="timg"><img class="en" src="img/ona/veg-en.jpg" alt="Sentinel-2 vegetation image of the plant fence, NDVI" loading="lazy" width="472" height="714"><img class="pt" src="img/ona/veg-pt.jpg" alt="Imagem Sentinel-2 da vegetação da cerca da usina, NDVI" loading="lazy" width="472" height="774"></div>
+        <figcaption><b><span class="pt">Vegetação · Sentinel-2</span><span class="en">Vegetation · Sentinel-2</span></b><span class="pt">10 m por pixel: a tendência do mato.</span><span class="en">10 m per pixel: the grass trend.</span></figcaption></figure>
+    </div>
+    <p class="fine"><span class="pt">As imagens de satélite são reais (GOES-19, NOAA; Sentinel-2, Copernicus); os dados da usina são sintéticos.</span><span class="en">The satellite imagery is real (GOES-19, NOAA; Sentinel-2, Copernicus); the plant data is synthetic.</span></p>
+  </div>
+</section>
+
+<!-- ona views -->
 <section class="block" id="ona">
   <div class="wrap">
     <div class="sec-head">
-      <div class="kicker"><span class="pt">O produto hoje</span><span class="en">The product today</span></div>
-      <h2><span class="pt">No app Ona ou dentro do Claude.</span><span class="en">In the Ona app, or right inside Claude.</span></h2>
-      <p><span class="pt">Telas reais, em usinas sintéticas: a Sight constrói e testa cada função em um portfólio sintético antes de usar dados de cliente.</span><span class="en">Real screens, on synthetic plants: Sight builds and tests every feature on a synthetic portfolio before it touches customer data.</span></p>
+      <div class="kicker"><span class="pt">Ona</span><span class="en">Ona</span></div>
+      <h2><span class="pt">Tudo no mesmo eixo, do campo à rede.</span><span class="en">One view, from the field to the grid.</span></h2>
     </div>
-    <div class="feature">
-      <div class="ftext">
-        <div class="kicker" style="margin-bottom:12px">Ona</div>
-        <h3><span class="pt">O que corrigir primeiro, e quanto custa esperar.</span><span class="en">What to fix first, and what waiting costs.</span></h3>
-        <p><span class="pt">Cada ocorrência com a perda por dia, a evidência das fontes, a confiança e as opções de despacho, para a equipe decidir.</span><span class="en">Every issue with its loss per day, the evidence from each source, the confidence and the dispatch options, for the team to decide.</span></p>
-        <p class="fine"><span class="syn"><span class="pt">SINTÉTICO</span><span class="en">SYNTHETIC</span></span><span class="pt">Tela real da Ona, usina sintética SY2 (valores em R$).</span><span class="en">Real Ona screen, synthetic plant SY2 (amounts in R$).</span></p>
-      </div>
-      <figure class="shot"><img src="img/ona-issues.jpg" alt="Ona issues view on a synthetic plant" width="1800" height="1167" loading="lazy"></figure>
+    <div class="tabs big" role="tablist" data-tabs="ona2">
+      <button type="button" role="tab" aria-selected="true" data-tab="0"><span class="pt">Linha do tempo</span><span class="en">Timeline</span></button>
+      <button type="button" role="tab" aria-selected="false" data-tab="1"><span class="pt">Unifilar</span><span class="en">Single-line</span></button>
+      <button type="button" role="tab" aria-selected="false" data-tab="2"><span class="pt">Ocorrências</span><span class="en">Issues</span></button>
     </div>
-    <div class="feature flip">
-      <div class="ftext">
-        <div class="kicker" style="margin-bottom:12px"><span class="pt">Sight no Claude</span><span class="en">Sight in Claude</span></div>
-        <h3><span class="pt">Pergunte sobre a usina na conversa.</span><span class="en">Ask about the plant in a conversation.</span></h3>
-        <p><span class="pt">Com o conector da Sight, o Claude consulta a memória da usina e responde com as fontes: o que está perdendo energia, por quê e o que fazer.</span><span class="en">With the Sight connector, Claude queries the plant's memory and answers with its sources: what is losing energy, why, and what to do.</span></p>
-        <p class="fine"><span class="syn"><span class="pt">SINTÉTICO</span><span class="en">SYNTHETIC</span></span><span class="pt">Conversa real no Claude com o conector da Sight, no portfólio sintético (valores em R$).</span><span class="en">Real Claude conversation with the Sight connector, on the synthetic portfolio (amounts in R$).</span></p>
+    <div class="panes" data-panes="ona2">
+      <div class="pane on" data-pane="0">
+        <figure class="frame"><span class="syn"><span class="pt">Dados sintéticos</span><span class="en">Synthetic data</span></span>
+          <img class="en" src="img/ona/timeline-en.jpg" alt="Ona timeline: power against expected with irradiance, and inverter states" width="1800" height="947" loading="lazy"><img class="pt" src="img/ona/timeline-pt.jpg" alt="Linha do tempo da Ona: potência contra esperado com irradiância e estados dos inversores" width="1800" height="947" loading="lazy"></figure>
+        <p class="pcap"><span class="pt">Potência, irradiância, ordens de serviço, notas e o grupo de WhatsApp no mesmo eixo de tempo.</span><span class="en">Power, irradiance, work orders, notes and the WhatsApp group on the same time axis.</span></p>
       </div>
-      <figure class="shot tall"><img src="img/sight-in-claude.jpg" alt="A Claude conversation using the Sight connector on synthetic data" width="820" height="930" loading="lazy"></figure>
+      <div class="pane" data-pane="1">
+        <figure class="frame"><span class="syn"><span class="pt">Dados sintéticos</span><span class="en">Synthetic data</span></span>
+          <img class="en" src="img/ona/single-en.jpg" alt="Ona single-line diagram from the plant to the grid" width="1800" height="1000" loading="lazy"><img class="pt" src="img/ona/single-pt.jpg" alt="Diagrama unifilar da Ona, da usina até a rede" width="1800" height="1000" loading="lazy"></figure>
+        <p class="pcap"><span class="pt">Da usina até a rede, com o estado de cada equipamento.</span><span class="en">From the plant to the grid, with the state of each piece of equipment.</span></p>
+      </div>
+      <div class="pane" data-pane="2">
+        <figure class="frame"><span class="syn"><span class="pt">Dados sintéticos</span><span class="en">Synthetic data</span></span>
+          <img class="en" src="img/ona/issues-en.jpg" alt="Ona issues list with an issue card: severity, loss per day, target" width="1800" height="779" loading="lazy"><img class="pt" src="img/ona/issues-pt.jpg" alt="Lista de ocorrências da Ona com o cartão: severidade, perda por dia, prazo" width="1800" height="779" loading="lazy"></figure>
+        <p class="pcap"><span class="pt">Severidade, perda por dia e prova em cada ocorrência.</span><span class="en">Severity, loss per day and proof on every issue.</span></p>
+      </div>
     </div>
   </div>
 </section>
+
 
 <!-- FILM: shown only when a public video URL is set in FILM_SRC below -->
 <section id="film" class="block film">
@@ -986,62 +882,40 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
     setInterval(function(){m++;if(m>59)m=40;clk.textContent='10:'+(m<10?'0':'')+m},15000);
   }
 
-  /* feature: map to module drill-down */
+  /* Mengi: 621 actuators, one dot each (p program, j decision model, a agent; capital = prototyped) */
   (function(){
-    var svg=document.getElementById('dl'); if(!svg) return;
-    var lv=[].slice.call(svg.querySelectorAll('.lv')),crumbs=document.getElementById('dlCrumbs'),steps=[].slice.call(document.getElementById('dlSteps').children);
-    function show(n,instant){
-      lv.forEach(function(g,i){
-        g.classList.toggle('snap',!!instant);
-        g.classList.toggle('on',i===n); g.classList.toggle('past',i<n);
-      });
-      crumbs.querySelectorAll('[data-c]').forEach(function(el){var c=+el.getAttribute('data-c');el.classList.toggle('off',c>n);el.classList.toggle('cur',c===n&&el.tagName!=='I')});
-      steps.forEach(function(s,i){s.classList.toggle('on',i<=n)});
-    }
-    show(3,true);
-    if(reduce) return;
-    var n=3,hold=[3200,3200,3600,5600];
-    function next(){
-      if(n===3){ lv.forEach(function(g){g.style.opacity='0'}); setTimeout(function(){ show(0,true); lv.forEach(function(g){g.style.opacity=''}); n=0; setTimeout(next,hold[0]) },500); return }
-      n++; show(n,false); setTimeout(next,hold[n]);
-    }
-    setTimeout(next,1800);
+    var host=document.getElementById('dots'); if(!host) return;
+    var S=["ppPPpPpppPPPpppPpPpppPppppppppppppjjjjjjjjaaaaaaaaAaaaaaaaPppppppppppppppPpppppPppPappppppppaaa","PPPpppPppppppppppppppppppppppppppppppppppppPppppppppppPpppppppppPpPpppppPpppppppppppppppPpppppppppppppppppppppppppppppppPppppppppppp","jjjjjjjjjjjjjjjjjjjjjjj","aaaaaaaaaaaaaaAaaaaa","ppPPppPppPppppppppPpppppppppPpppppppppppPppPppppPpppppppppppppppppppppppPpppppppPpppppppppppppppppppppppppppppppp","jjjjjjjjjjjjjjjjjjjjjjjjjjjjj","aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","PPPPppPpppppppPppPPppppppppppPppPpp","jjjjjjjjjjj","aaAAaaaaaaaaaaaaaaaaaaaaaaaaa","PPpppPpjjjjaaaaaaappp","ppppppppjjjjaaaaaaaaaapjaaappjaa","ppppppppppjjjjaaappapppapppp","pppppapppappaaaaapaa"].join('');
+    var col={p:'#7FB2FF',j:'#9FE3C1',a:'#F3AF8A'},h='';
+    for(var i=0;i<S.length;i++){var ch=S[i],k=ch.toLowerCase();h+='<i class="'+(ch!==k?'pr':'')+'" style="--c:'+col[k]+'"></i>'}
+    host.innerHTML=h;
   })();
 
-  /* feature A: cloud over tables */
-  var ns='http://www.w3.org/2000/svg',T=document.getElementById('faT'),tables=[];
-  for(var r=0;r<2;r++)for(var i=0;i<14;i++){
-    var x=30+i*30,y=r?160:40,el=document.createElementNS(ns,'rect');
-    el.setAttribute('x',x);el.setAttribute('y',y);el.setAttribute('width',14);el.setAttribute('height',100);el.setAttribute('class','fa-tbl');
-    T.appendChild(el);
-    var mid=document.createElementNS(ns,'line');mid.setAttribute('x1',x);mid.setAttribute('x2',x+14);mid.setAttribute('y1',y+50);mid.setAttribute('y2',y+50);mid.setAttribute('class','fa-mid');T.appendChild(mid);
-    tables.push({el:el,cx:x+7,cy:y+50});
-  }
-  var flag=document.createElementNS(ns,'rect');flag.setAttribute('x',360);flag.setAttribute('y',90);flag.setAttribute('width',14);flag.setAttribute('height',50);flag.setAttribute('class','fa-flag');T.appendChild(flag);
-  var shade=document.getElementById('faShade'),cloud=document.getElementById('faCloud'),chip=document.getElementById('faChip'),chipT=document.getElementById('faChipT');
-  var nEl=document.getElementById('faN'),kEl=document.getElementById('faKw'),aEl=document.getElementById('faA');
-  function inShade(px,py,cx){var dx=(px-cx)/85,dy=(py-150)/110;return dx*dx+dy*dy<1}
-  function drawA(cx){
-    shade.setAttribute('cx',cx);cloud.setAttribute('cx',cx-30);
-    var n=0;tables.forEach(function(t){var s=inShade(t.cx,t.cy,cx);t.el.classList.toggle('sh',s);if(s)n++});
-    var flagShaded=inShade(367,115,cx);
-    flag.classList.toggle('wait',flagShaded);
-    var en=root.getAttribute('data-lang')==='en';
-    chip.setAttribute('fill',flagShaded?'rgba(154,167,184,.4)':'rgba(255,154,61,.92)');
-    chipT.innerHTML=flagShaded?'<tspan class="pt">na sombra · aguarda</tspan><tspan class="en">in shade · waiting</tspan>':'<tspan class="pt">−7,4% · alerta</tspan><tspan class="en">−7.4% · flag</tspan>';
-    chipT.setAttribute('fill',flagShaded?'#F2F4F7':'#1A0E02');
-    var strings=n*2;nEl.textContent=strings;kEl.textContent=(strings?'−':'')+Math.round(strings*9.5)+' kW';aEl.textContent=flagShaded?'0':'1';
-  }
-  drawA(180);
-  if(!reduce){
-    var t0=performance.now();
-    (function loop(now){var p=((now-t0)/14000)%1;drawA(-120+p*720);requestAnimationFrame(loop)})(t0);
-  }
+  /* tabs: [data-tabs=x] buttons switch [data-panes=x] panes */
+  [].forEach.call(document.querySelectorAll('[data-tabs]'),function(t){
+    var panes=document.querySelector('[data-panes="'+t.getAttribute('data-tabs')+'"]'); if(!panes) return;
+    var btns=[].slice.call(t.querySelectorAll('button'));
+    btns.forEach(function(b){b.addEventListener('click',function(){
+      var n=b.getAttribute('data-tab');
+      btns.forEach(function(x){x.setAttribute('aria-selected',x===b?'true':'false')});
+      [].forEach.call(panes.querySelectorAll('.pane'),function(p){p.classList.toggle('on',p.getAttribute('data-pane')===n)});
+    })});
+  });
 
-  /* feature C: breaker trip cycle */
-  var sld=document.getElementById('sld'),b2=sld.querySelector('.br[data-i="1"]'),k2=document.getElementById('k2'),kb=document.getElementById('kbus'),kg=document.getElementById('kgrid'),tripped=false;
-  function setTrip(on){tripped=on;sld.classList.toggle('tripped',on);b2.classList.toggle('off',on);k2.textContent=on?'0 kW':'238 kW';kb.textContent=on?'717 kW':'955 kW';kg.textContent=on?'711 kW':'947 kW'}
-  if(!reduce){setInterval(function(){setTrip(!tripped)},5000)}
+  /* portfolio to module stepper: autoplay while visible, stops on any click */
+  (function(){
+    var root=document.getElementById('stepper'); if(!root) return;
+    var btns=[].slice.call(root.querySelectorAll('.steps button')),lay=[].slice.call(root.querySelectorAll('.slayer')),caps=[].slice.call(document.querySelectorAll('#scap [data-c]'));
+    var cur=0,timer=null,reduceM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function go(n){cur=n;btns.forEach(function(b,i){b.setAttribute('aria-selected',i===n?'true':'false')});lay.forEach(function(l,i){l.classList.toggle('on',i===n)});caps.forEach(function(c,i){c.hidden=i!==n})}
+    function stop(){if(timer){clearInterval(timer);timer=null}}
+    btns.forEach(function(b,i){b.addEventListener('click',function(){stop();go(i)})});
+    if(reduceM||!('IntersectionObserver' in window)) return;
+    new IntersectionObserver(function(es){es.forEach(function(e){
+      if(e.isIntersecting&&!timer&&!root.dataset.done){timer=setInterval(function(){if(cur<3)go(cur+1);else{stop();root.dataset.done='1'}},3200)}
+      else if(!e.isIntersecting)stop();
+    })},{threshold:.5}).observe(root);
+  })();
 })();
 </script>
 
